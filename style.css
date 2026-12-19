@@ -1,0 +1,64 @@
+/* Website agendatakt.ch: gut lesbar, grosse Schrift, deutlicher Fokus, hell und dunkel nach Einstellung des Systems. */
+:root {
+  color-scheme: light dark;
+  --text: #1a1a1a;
+  --background: #ffffff;
+  --link: #0645ad;
+  --focus: #b35c00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f0f0f0;
+    --background: #121212;
+    --link: #9cc4ff;
+    --focus: #ffb347;
+  }
+}
+
+html {
+  font-size: 112.5%;
+}
+
+body {
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  max-width: 42rem;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--background);
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 2.5rem 0 0.75rem;
+}
+
+p,
+ul {
+  margin: 0 0 1rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
