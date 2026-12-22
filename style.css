@@ -192,7 +192,7 @@ a:hover {
 
 /* Die Seite, auf der man ist: umgekehrte Farben, fett, ohne Unterstrich. */
 .band .pages a[aria-current],
-.brand a[aria-current] span {
+.brand a[aria-current] .home {
   color: var(--band);
   background: var(--on-band);
   font-weight: 700;
@@ -200,8 +200,8 @@ a:hover {
 }
 
 /*
- * Zeichen, Name und "Startseite" sind ein einziger Link. So macht es das W3C vor ("W3C Home"): Das Zeichen ist stumm, der Text
- * sagt, wohin es geht. Alles darin fliesst wie Text, damit auch der Screenreader eine Zeile daraus macht.
+ * Zeichen, Name und "Startseite" sind ein einziger Link und darin eine einzige Grafik mit Namen, wie es das W3C vormacht ("W3C
+ * Home"): Der Screenreader findet das Logo mit der Taste für Grafiken und sagt, wohin es führt.
  */
 .band .pages .brand a {
   display: block;
@@ -215,7 +215,7 @@ a:hover {
   text-decoration: none;
 }
 
-.brand span {
+.home {
   margin-left: 1rem;
   padding: 0.6rem 0.75rem;
   border: 2px solid transparent;
@@ -226,7 +226,7 @@ a:hover {
   text-underline-offset: 0.25em;
 }
 
-.brand a:hover span {
+.brand a:hover .home {
   text-decoration-thickness: 0.2em;
 }
 
@@ -675,7 +675,7 @@ a:hover {
     font-size: 1.2rem;
   }
 
-  .brand span {
+  .home {
     margin-left: 0.25rem;
     padding-left: 0.4rem;
     padding-right: 0.4rem;
@@ -718,12 +718,12 @@ a:hover {
 
   /* Einen durchsichtigen Rand zeichnet Windows sichtbar. Einen Rahmen hat hier nur die Seite, auf der man ist. */
   .pages a,
-  .brand span {
+  .home {
     border-color: Canvas;
   }
 
   .pages a[aria-current],
-  .brand a[aria-current] span {
+  .brand a[aria-current] .home {
     border-color: CanvasText;
   }
 
@@ -760,7 +760,7 @@ a:hover {
   .skip,
   .all,
   .pages li:not(.brand),
-  .brand span,
+  .home,
   .question button::before {
     display: none;
   }
