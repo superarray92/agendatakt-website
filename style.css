@@ -191,8 +191,7 @@ a:hover {
 }
 
 /* Die Seite, auf der man ist: umgekehrte Farben, fett, ohne Unterstrich. */
-.band .pages a[aria-current],
-.brand a[aria-current] .home {
+.band .pages a[aria-current] {
   color: var(--band);
   background: var(--on-band);
   font-weight: 700;
@@ -200,34 +199,24 @@ a:hover {
 }
 
 /*
- * Zeichen, Name und "Startseite" sind ein einziger Link und darin eine einzige Grafik mit Namen, wie es das W3C vormacht ("W3C
- * Home"): Der Screenreader findet das Logo mit der Taste für Grafiken und sagt, wohin es führt.
+ * Das Logo: Zeichen und Name sind ein Link und darin eine einzige Grafik, damit der Screenreader sie mit der Taste für Grafiken
+ * findet. Das Wort "Startseite" daneben ist ein eigener Link. Stünde es im selben, wären im Namen des Logos andere Wörter
+ * zwischen den sichtbaren, und wer den Computer mit der Stimme bedient, träfe ihn nicht (WCAG 2.5.3, Fehler F96).
  */
-.band .pages .brand a {
-  display: block;
+.band .pages .logo-link {
+  display: inline-block;
+  min-height: 0;
   padding: 0;
   border: 0;
-  color: inherit;
-  background: none;
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 2.75rem;
   text-decoration: none;
 }
 
-.home {
+.pages .home {
+  display: inline-flex;
   margin-left: 1rem;
-  padding: 0.6rem 0.75rem;
-  border: 2px solid transparent;
-  font-size: 1rem;
-  font-weight: 400;
-  text-decoration: underline;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.25em;
-}
-
-.brand a:hover .home {
-  text-decoration-thickness: 0.2em;
 }
 
 .logo {
@@ -671,14 +660,15 @@ a:hover {
     outline-offset: 0;
   }
 
-  .band .pages .brand a {
+  /* Der Fokusrahmen hat hier keinen Abstand. Ohne diesen Rand klebte er am Zeichen und am letzten Buchstaben. */
+  .band .pages .logo-link {
+    margin: 0 -0.2rem;
+    padding: 0 0.2rem;
     font-size: 1.2rem;
   }
 
-  .home {
+  .pages .home {
     margin-left: 0.25rem;
-    padding-left: 0.4rem;
-    padding-right: 0.4rem;
   }
 
   .logo {
@@ -717,13 +707,11 @@ a:hover {
   }
 
   /* Einen durchsichtigen Rand zeichnet Windows sichtbar. Einen Rahmen hat hier nur die Seite, auf der man ist. */
-  .pages a,
-  .home {
+  .pages a {
     border-color: Canvas;
   }
 
-  .pages a[aria-current],
-  .brand a[aria-current] .home {
+  .pages a[aria-current] {
     border-color: CanvasText;
   }
 
@@ -760,7 +748,7 @@ a:hover {
   .skip,
   .all,
   .pages li:not(.brand),
-  .home,
+  .pages .home,
   .question button::before {
     display: none;
   }
