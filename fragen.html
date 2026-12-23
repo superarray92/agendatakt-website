@@ -6,6 +6,16 @@
 <meta name="color-scheme" content="light dark">
 <title>Fragen und Antworten, AgendaTakt</title>
 <meta name="description" content="Antworten zu AgendaTakt: Kosten, Screenreader, Outlook, Google und Apple, Warnungen beim Start, Datenschutz und Barrierefreiheit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgendaTakt">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Fragen und Antworten, AgendaTakt">
+<meta property="og:description" content="Antworten zu AgendaTakt: Kosten, Screenreader, Outlook, Google und Apple, Warnungen beim Start, Datenschutz und Barrierefreiheit.">
+<meta property="og:url" content="https://agendatakt.ch/fragen.html">
+<meta property="og:image" content="https://agendatakt.ch/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Das Logo von AgendaTakt und der Satz: Dein Kalender, Zeile für Zeile.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -13,23 +23,34 @@
 </head>
 <body class="sub">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<div class="band top">
+<nav class="band top">
 <ul class="pages" role="list">
 <li class="brand"><a class="logo-link" href="index.html"><span role="img" aria-label="Logo AgendaTakt, zurück zur Startseite"><svg class="logo" viewBox="4 9 56 46" aria-hidden="true" focusable="false"><path class="logo-letter" fill-rule="evenodd" d="M13 54L29.5 10L42.5 10L59 54L46 54L43 46L29 46L26 54zM36 27.33L32 38L40 38z"/><circle class="logo-dot" cx="13" cy="18" r="8"/></svg>AgendaTakt</span></a> <a class="home" href="index.html">Startseite</a></li>
 <li><a href="test.html">Download</a></li>
 <li><a href="fragen.html" aria-current="page">Fragen</a></li>
 <li><a href="datenschutz.html">Datenschutz</a></li>
 </ul>
-</div>
-<div class="content">
+</nav>
+<main>
 <div class="band head">
 <h1 id="inhalt" tabindex="-1">Fragen und Antworten</h1>
 <p class="lead">Die Antworten sind nach Themen geordnet. Fehlt deine Frage, schreib an <a href="mailto:agendatakt@gmail.com">agendatakt@gmail.com</a>.</p>
 </div>
 
-<p class="all" hidden><button type="button">Alle Antworten</button></p>
+<p>Ein Link zu einem Thema öffnet dort gleich alle Antworten:</p>
+<ul class="jumps">
+<li><a href="#ausprobieren">Vor dem Ausprobieren</a></li>
+<li><a href="#screenreader">Screenreader und Schriftgrösse</a></li>
+<li><a href="#verbinden">Kalender verbinden</a></li>
+<li><a href="#termine">Termine und Einladungen</a></li>
+<li><a href="#start">Download und Start</a></li>
+<li><a href="#daten">Deine Daten</a></li>
+<li><a href="#informatik">Für die Informatik im Geschäft</a></li>
+<li><a href="#hilfe">Hilfe und diese Website</a></li>
+</ul>
+<p class="all" hidden><button type="button" class="second">Alle Antworten öffnen</button> <span class="heard" role="status"></span></p>
 
-<h2>Vor dem Ausprobieren</h2>
+<h2 id="ausprobieren" tabindex="-1">Vor dem Ausprobieren</h2>
 <h3>Was kostet AgendaTakt?</h3>
 <div class="answer">
 <p>Nichts. Die Testfassung ist kostenlos und zeigt keine Werbung.</p>
@@ -46,8 +67,17 @@
 <div class="answer">
 <p>Ja, mit Google Kalender und mit den Kalendern von iPhone, iPad und Mac. Freie Zeit anderer Personen, Räume und Kategorien gibt es nur mit Outlook.</p>
 </div>
+<h3>Was kommt als Nächstes?</h3>
+<div class="answer">
+<p>Drei Dinge sind geplant, Termine dafür gibt es noch nicht:</p>
+<ul class="points">
+<li>Die Prüfung durch Google. Danach warnt Google beim Verbinden nicht mehr, und die Grenze von 100 Personen fällt weg.</li>
+<li>Der Microsoft Store. Kommt AgendaTakt von dort, warnt auch Windows beim Start nicht mehr.</li>
+<li>Eine App für das iPhone.</li>
+</ul>
+</div>
 
-<h2>Screenreader und Schriftgrösse</h2>
+<h2 id="screenreader" tabindex="-1">Screenreader und Schriftgrösse</h2>
 <h3>Mit welchen Screenreadern ist AgendaTakt geprüft?</h3>
 <div class="answer">
 <p>Geprüft wird AgendaTakt laufend mit JAWS, einzelne Teile auch mit NVDA. Mit der Sprachausgabe von Windows hat es noch niemand geprüft. Benutzt du sie, schreib gern, wie es geht.</p>
@@ -61,7 +91,7 @@
 <p>Mit Strg und Plus, in acht Stufen bis 400 Prozent. Strg und Minus verkleinert, Strg und 0 stellt die normale Grösse wieder her. Grösse und Farben stehen auch zuoberst in den Einstellungen, die du mit Strg und Komma öffnest.</p>
 </div>
 
-<h2>Kalender verbinden</h2>
+<h2 id="verbinden" tabindex="-1">Kalender verbinden</h2>
 <h3>Wie kommen meine Kalender in die Liste?</h3>
 <div class="answer">
 <p>Die aus Outlook liest AgendaTakt beim ersten Start von selbst ein. Google und Apple verbindest du mit Strg, Umschalt und K, die App sagt dir dabei jeden Schritt. Welche Kalender in der Liste stehen, bestimmst du mit Strg und K.</p>
@@ -83,7 +113,7 @@
 <p>Dann liegen die Termine vermutlich nur auf dem iPhone. Sieh dort nach, ob iCloud für Kalender eingeschaltet ist: Einstellungen, dein Name, iCloud, "Alle anzeigen", Kalender. Neu verbinden musst du danach nicht.</p>
 </div>
 
-<h2>Termine und Einladungen</h2>
+<h2 id="termine" tabindex="-1">Termine und Einladungen</h2>
 <h3>Was ändert AgendaTakt in meinen Kalendern?</h3>
 <div class="answer">
 <p>Nur, was du selbst tust: Termine anlegen, ändern und löschen, Einladungen verschicken und beantworten. Bevor eine Nachricht an andere geht, fragt es nach und nennt dir alle Empfänger. Von selbst trägt es nur etwas ein, wenn du es beim Verbinden von Google erlaubt hast. Was das ist, steht in der nächsten Antwort.</p>
@@ -97,14 +127,14 @@
 <p>Die aus Outlook und Google gleich in AgendaTakt. Besprechungen in den Kalendern von Apple zeigt es nur, beantworten und ändern kannst du sie vorerst auf dem iPhone, iPad oder Mac.</p>
 </div>
 
-<h2>Download und Start</h2>
+<h2 id="start" tabindex="-1">Download und Start</h2>
 <h3>Warum warnen Browser und Windows?</h3>
 <div class="answer">
 <p>Weil die Testfassung noch keine Signatur hat, also keinen geprüften Nachweis, von wem sie stammt, und weil sie erst wenige heruntergeladen haben. Wie du an den Hinweisen vorbeikommst, steht unter <a href="test.html">Download</a>.</p>
 </div>
 <h3>Läuft AgendaTakt auf dem PC im Geschäft?</h3>
 <div class="answer">
-<p>Nicht überall. Manche Firmen sperren Programme ohne Signatur oder die PowerShell von Windows, über die AgendaTakt Outlook liest. Ändern kann das nur die Informatik der Firma. Google und Apple gehen auch, wenn nur PowerShell gesperrt ist.</p>
+<p>Nicht überall. Manche Firmen sperren Programme ohne Signatur oder die PowerShell von Windows, über die AgendaTakt Outlook liest. Ändern kann das nur die Informatik der Firma. Google und Apple gehen auch, wenn nur PowerShell gesperrt ist. Was die Informatik wissen will, steht unter <a href="#informatik">Für die Informatik im Geschäft</a>.</p>
 </div>
 <h3>Wie bekomme ich eine neue Version?</h3>
 <div class="answer">
@@ -121,7 +151,7 @@
 </ol>
 </div>
 
-<h2>Deine Daten</h2>
+<h2 id="daten" tabindex="-1">Deine Daten</h2>
 <h3>Wo bleiben meine Termine?</h3>
 <div class="answer">
 <p>Dort, wo sie sind: in Outlook, bei Google und bei Apple. Titel, Orte und Notizen legt AgendaTakt auf deinem PC nicht ab, nur seine Einstellungen und, verschlüsselt, den Zugang zu Google und Apple. Einzelheiten stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -131,7 +161,35 @@
 <p>Nein. Die App schickt ihm nichts, auch keine Statistik und keine Fehlerberichte. Von einem Fehler erfährt er deshalb nur, wenn du schreibst.</p>
 </div>
 
-<h2>Hilfe und diese Website</h2>
+<h2 id="informatik" tabindex="-1">Für die Informatik im Geschäft</h2>
+<h3>Was kommt mit AgendaTakt auf den PC?</h3>
+<div class="answer">
+<p>Ein Ordner mit der Anwendung, rund 310 Megabyte. Installiert wird nichts, und Rechte als Administrator braucht es nicht. AgendaTakt startet nicht mit Windows und aktualisiert sich nicht von selbst.</p>
+</div>
+<h3>Wie greift AgendaTakt auf Outlook zu?</h3>
+<div class="answer">
+<p>Über die Schnittstelle COM des klassischen Outlook auf demselben PC, mit den Rechten der angemeldeten Person. Dafür startet es ein Skript aus seinem Ordner in Windows PowerShell 5.1, mit der Angabe "ExecutionPolicy Bypass". Gruppenrichtlinien der Firma gehen vor. Sind Skripte gesperrt, sagt es die App. Mit Google und Apple läuft sie dann trotzdem.</p>
+</div>
+<h3>Welche Verbindungen ins Internet braucht AgendaTakt?</h3>
+<div class="answer">
+<p>Die zu den Diensten, die jemand verbindet:</p>
+<ul class="points">
+<li>Google: accounts.google.com im Browser, danach oauth2.googleapis.com und www.googleapis.com.</li>
+<li>Apple: account.apple.com im Browser, danach caldav.icloud.com und weitere Rechner unter icloud.com.</li>
+<li>Outlook: keine eigene. Outlook gleicht seine Kalender selbst ab.</li>
+</ul>
+<p>Einen eigenen Server hat AgendaTakt nicht. Es schickt dem Herausgeber keine Statistik und keine Berichte über Abstürze.</p>
+</div>
+<h3>Was speichert AgendaTakt auf dem PC?</h3>
+<div class="answer">
+<p>Seine Einstellungen und die Zugänge zu Google und Apple, wenn jemand sie verbunden hat. Beides liegt im Profil der angemeldeten Person im Ordner "AgendaTakt" unter "AppData", "Roaming". Die Zugänge sind verschlüsselt, geschützt durch das Benutzerkonto bei Windows. Titel, Orte und Notizen von Terminen speichert es nicht.</p>
+</div>
+<h3>Was, wenn die Firma unbekannte Programme sperrt?</h3>
+<div class="answer">
+<p>Die Testfassung hat noch keine Signatur. Windows warnt deshalb beim ersten Start, und manche Firmen sperren solche Programme ganz. Die Informatik kann den Ordner prüfen und im eigenen Netz bereitstellen. Fragen beantwortet der Herausgeber, die Adresse steht unten auf dieser Seite.</p>
+</div>
+
+<h2 id="hilfe" tabindex="-1">Hilfe und diese Website</h2>
 <h3>Wo bekomme ich Hilfe?</h3>
 <div class="answer">
 <p>F1 öffnet in AgendaTakt die Hilfe mit allen Tasten. Kommst du damit nicht weiter, schreib an <a href="mailto:agendatakt@gmail.com">agendatakt@gmail.com</a>. Am meisten hilft: was du gemacht hast, was dein Screenreader gesagt hat und was du erwartet hast. Schick bitte keine Inhalte deiner Termine mit.</p>
@@ -141,12 +199,11 @@
 <p>Das Ziel ist Stufe AA der Richtlinien WCAG 2.2. Text hat einen Kontrast von mindestens 7 zu 1, alles geht mit der Tastatur, und bis 400 Prozent vergrössert rollst du nie seitlich. Das ist mit eigenen Messungen geprüft, nicht von einer unabhängigen Stelle.</p>
 <p>Stösst du auf ein Hindernis, schreib bitte, auf welcher Seite und womit du liest.</p>
 </div>
-
-<div class="band foot">
+</main>
+<footer class="band foot">
 <h2>Kontakt</h2>
 <p>Herausgeber: Mo Sherif, 8600 Dübendorf</p>
 <p>Mail: <a href="mailto:agendatakt@gmail.com">agendatakt@gmail.com</a></p>
-</div>
-</div>
+</footer>
 </body>
 </html>

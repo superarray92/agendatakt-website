@@ -1,7 +1,8 @@
 /*
  * Website agendatakt.ch. Sie sieht aus wie die App (docs/GESTALTUNG.md, Farben aus packages/core/src/design.ts): ruhig wie ein
- * Fahrplan, eine Spalte, alles an derselben linken Kante, über jedem Abschnitt ein dicker Strich. Was aus der App stammt,
- * steht in einem Rahmen (.app). Keine Verläufe, Schatten, Bewegung und nichts von fremden Servern.
+ * Fahrplan, alles an derselben linken Kante. Text steht in einer Spalte. Hat ein Text ein Beispiel aus der App, steht es auf
+ * breiten Fenstern rechts daneben, immer in derselben Spalte: links der Text, rechts die App. Was aus der App stammt, steht in
+ * einem Rahmen (.app). Keine Verläufe, Schatten, Bewegung und nichts von fremden Servern.
  *
  * Regeln: Text hat mindestens 7 zu 1. Nichts ist nur an der Farbe zu erkennen. Bis 400 Prozent ragt nichts waagrecht hinaus.
  * Nach jeder Änderung: npm run seiten und npm run seiten:messen.
@@ -17,14 +18,14 @@
   --accent: #0B3FA8;
   --on-accent: #FFFFFF;
   --warning: #9C2A16;
-  /* Das blaue Band oben und unten, in Hell und Dunkel gleich. Gelb wie der Punkt im Zeichen, nur auf Blau. */
+  /* Das blaue Band oben und unten. Gelb wie der Punkt im Zeichen, nur auf Blau. */
   --band: #0B3FA8;
   --on-band: #FFFFFF;
   --signal: #FFE600;
   --on-signal: #12172B;
   --focus: var(--text);
-  /* Linke und rechte Kante der Seite. */
-  --edge: clamp(1rem, 6vw, 7rem);
+  /* Linke und rechte Kante der Seite. Auf sehr breiten Fenstern rückt alles gemeinsam zur Mitte. */
+  --edge: max(min(6vw, 7rem), (100vw - 84rem) / 2);
   font-family: 'Segoe UI', system-ui, sans-serif;
   /* 20 Pixel, wenn im Browser nichts anderes eingestellt ist. */
   font-size: 125%;
@@ -44,6 +45,8 @@
     --accent: #9CC0FF;
     --on-accent: #0E1220;
     --warning: #FFA08F;
+    /* Dunkler als im hellen Schema: Sonst blendet die grosse Fläche, wer helles Licht schlecht verträgt. */
+    --band: #0A2866;
   }
 }
 
@@ -67,6 +70,15 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Ob zwei Spalten Platz haben, richtet sich nach der Breite im Verhältnis zur Schrift, wie gross jemand sie auch stellt. */
+main {
+  container-type: inline-size;
+}
+
+main > :last-child {
+  margin-bottom: 0;
+}
+
 /* Text. Höchstens 80 Zeichen je Zeile, zwischen zwei Absätzen eine ganze Zeile Abstand. */
 h1,
 h2,
@@ -82,8 +94,8 @@ h1 {
   line-height: 1.08;
 }
 
+/* Der kräftige Strich steht nur über den Hauptabschnitten. */
 h2 {
-  max-width: 31.6em;
   margin: 4rem 0 1.25rem;
   padding-top: 1rem;
   border-top: 0.35rem solid var(--text);
@@ -98,8 +110,14 @@ h3 {
   line-height: 1.3;
 }
 
+/* Gleich unter der Überschrift des Abschnitts, zu dem sie gehört. */
+h2 + h3 {
+  margin-top: 1.25rem;
+}
+
 p,
-.points {
+.points,
+.jumps {
   max-width: 32em;
   margin: 0 0 1.6rem;
 }
@@ -113,9 +131,28 @@ p,
   padding-left: 0.2em;
 }
 
-.points li::marker {
+.points li::marker,
+.jumps li::marker {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Sprünge zu den Abschnitten einer langen Seite: eine gewöhnliche Liste, jeder Link gross genug für einen Finger. */
+.jumps {
+  padding-left: 1.4em;
+}
+
+/* inline-flex, damit der Punkt der Liste neben der ersten Zeile steht, wenn ein Link umbricht. */
+.jumps a,
+a.alone {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0.45rem 0;
+  overflow-wrap: anywhere;
+}
+
+.jumps li {
+  padding-left: 0.2em;
 }
 
 a {
@@ -130,25 +167,63 @@ a:hover {
   text-decoration-thickness: 0.2em;
 }
 
+/* Wohin ein Sprung führt: Auch hier bleibt oben Platz für den Fokusrahmen. */
+[tabindex='-1'] {
+  scroll-margin-top: 1rem;
+}
+
 :focus-visible {
   outline: 0.2rem solid var(--focus);
   outline-offset: 0.2rem;
 }
 
-/* Die wichtigste Schaltfläche: gefüllt, auf dem Band gelb. */
+/* Schaltflächen, bevor sie eine eigene Gestalt bekommen: wie der Text um sie herum. */
+button {
+  max-width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  appearance: none;
+  scroll-margin: 1rem;
+}
+
+/* Die wichtigste Schaltfläche: gefüllt, auf dem Band gelb. Bricht ihr Text um, werden die Zeilen gleich lang. */
 .button {
   display: inline-block;
   max-width: 100%;
-  padding: 0.65rem 1.4rem;
+  padding: 0.65rem min(1.4rem, 7vw);
   border: 2px solid var(--accent);
   color: var(--on-accent);
   background: var(--accent);
   font-weight: 700;
   text-decoration: none;
+  text-wrap: balance;
 }
 
 .button:hover {
   text-decoration: underline;
+}
+
+/* Eine Schaltfläche daneben oder dahinter: nur der Rahmen. */
+.second {
+  padding: 0.65rem min(1.2rem, 4vw);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.second:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .band .button {
@@ -184,7 +259,7 @@ a:hover {
 .pages a {
   display: flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: min(2.75rem, 55px);
   padding: 0 0.75rem;
   border: 2px solid transparent;
   text-underline-offset: 0.25em;
@@ -210,7 +285,7 @@ a:hover {
   border: 0;
   font-size: 1.3rem;
   font-weight: 700;
-  line-height: 2.75rem;
+  line-height: min(2.75rem, 55px);
   text-decoration: none;
 }
 
@@ -271,23 +346,50 @@ a:hover {
 
 .foot a {
   display: inline-block;
+  max-width: 100%;
   padding: 0.6rem 0;
+  overflow-wrap: anywhere;
 }
 
 /* Alles zwischen den Bändern steht an derselben Kante. */
-.content > :not(.band) {
+main > :not(.band, .hero),
+.sample {
   margin-left: var(--edge);
   margin-right: var(--edge);
 }
 
-.content > .head + h2,
-.content > .all + h2 {
+main > .band + h2,
+main > .all + h2 {
   margin-top: 3rem;
 }
 
-/* Unterseiten: ein kleinerer Titel. Das längste Wort, Datenschutzerklärung, passt auch auf dem Handy auf eine Zeile. */
+main > .band + p {
+  margin-top: 2.5rem;
+}
+
+/*
+ * Einstieg der Startseite: links, was AgendaTakt ist, rechts ein Tag aus der App. Wo beides nebeneinander keinen Platz hat,
+ * endet das Blau nach dem Download, und der Tag steht darunter.
+ */
+.sample > h2 {
+  margin: 2.5rem 0 1rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.5rem;
+}
+
+.sample > .app {
+  margin-bottom: 0;
+}
+
+/* Unterseiten: nur Text. Der Titel ist kleiner, damit das längste Wort, Datenschutzerklärung, auch auf dem Handy auf eine
+   Zeile passt, und die Striche sind so breit wie der Text. */
 .sub h1 {
   font-size: max(1.15rem, min(7.6vw, clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem)));
+}
+
+.sub main > h2 {
+  max-width: 32rem;
 }
 
 /* Der erste Halt für Tab, sichtbar nur mit Fokus. Er deckt dann Zeichen und Name ganz zu, nicht nur halb. */
@@ -298,7 +400,8 @@ a:hover {
   z-index: 1;
   display: flex;
   align-items: center;
-  min-width: 11rem;
+  min-width: min(11rem, 100% - 2 * var(--edge));
+  max-width: calc(100% - 2 * var(--edge));
   min-height: 3.6rem;
   padding: 0 1rem;
   color: var(--on-signal);
@@ -313,59 +416,43 @@ a:hover {
   transform: none;
 }
 
+/* Nur für den Screenreader: kurze Meldungen, deren Inhalt man sonst schon sieht. */
+.heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /*
  * Fragen und Antworten. Jede Frage ist eine Schaltfläche in ihrer Überschrift (fragen.js); ohne Skript sind es gewöhnliche
  * Überschriften, und alle Antworten stehen offen da. Der Winkel davor entsteht aus Rändern: Sie bleiben auch in den
  * Kontrastdesigns von Windows stehen. An .answer gehört kein Innenabstand, er bliebe auch geschlossen stehen.
  */
 .question {
-  max-width: 40rem;
+  max-width: 32rem;
   margin-top: 0;
   margin-bottom: 0;
   border-top: 1px solid var(--rule);
   font-size: 1.15rem;
 }
 
-.question button,
-.all button {
+.question button {
   display: flex;
   gap: 0.65rem;
-  min-height: 2.75rem;
-  margin: 0;
-  border-radius: 0;
-  background: none;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  appearance: none;
-  scroll-margin: 1rem;
-}
-
-.question button {
   width: 100%;
   padding: 0.8rem 0;
-  border: 0;
-  color: inherit;
 }
 
-/* Öffnet und schliesst alle auf einmal, etwa um alles am Stück zu lesen oder darin zu suchen. */
-.all button {
-  padding: 0.65rem 1.2rem;
-  border: 2px solid var(--accent);
-  color: var(--accent);
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.question button:hover,
-.all button:hover {
+.question button:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 /* Geschlossen zeigt der Winkel nach rechts, offen nach unten. */
-.question button::before,
-.all button::before {
+.question button::before {
   content: '';
   flex: none;
   width: 0.5em;
@@ -376,8 +463,7 @@ a:hover {
   transform: translateX(-0.18em) rotate(45deg);
 }
 
-.question button[aria-expanded='true']::before,
-.all button[aria-expanded='true']::before {
+.question button[aria-expanded='true']::before {
   transform: translateY(-0.12em) rotate(135deg);
 }
 
@@ -397,18 +483,23 @@ a:hover {
  * durchsichtig über der ganzen Zeile: So findet ihn auch, wer mit dem Finger tastet, und eine Lupe folgt ihm.
  */
 .app {
-  max-width: 60rem;
-  margin-top: 0;
-  margin-bottom: 2rem;
+  max-width: 44rem;
+  margin: 0 0 2rem;
   padding: 0.9rem 1.25rem 1.1rem;
   border: 2px solid var(--border);
   border-top: 0.45rem solid var(--accent);
+  --focus: var(--text);
+  color: var(--text);
+  background: var(--background);
 }
 
 .app.line {
   position: relative;
-  max-width: 40rem;
   padding-bottom: 0.9rem;
+}
+
+.app.rows {
+  padding: 0.2rem 1.25rem;
 }
 
 .spoken {
@@ -432,9 +523,13 @@ a:hover {
 }
 
 .rows {
-  margin: 0;
+  margin-top: 0;
   padding: 0;
   list-style: none;
+}
+
+.day + .rows {
+  margin-bottom: 0;
 }
 
 .row {
@@ -447,7 +542,8 @@ a:hover {
 }
 
 /* Links der Balken, dann die Uhrzeit, dann Titel und Angaben. Der Balken entsteht aus Rändern: Sie bleiben auch in den
-   Kontrastdesigns von Windows stehen. Voll heisst belegt, zwei Striche heissen Überschneidung, bei freier Zeit fehlt er. */
+   Kontrastdesigns von Windows stehen. Voll heisst belegt, leer belegt keine Zeit, zwei Striche heissen Überschneidung, bei
+   freier Zeit fehlt er. */
 .row .visual {
   display: grid;
   grid-template-columns: 0.8rem 8.2rem minmax(0, 1fr);
@@ -462,6 +558,10 @@ a:hover {
 
 .busy .visual::before {
   border-left: 0.8rem solid var(--accent);
+}
+
+.free .visual::before {
+  border: 2px solid var(--accent);
 }
 
 .conflict .visual::before {
@@ -546,16 +646,23 @@ a:hover {
   background: #00997A;
 }
 
-/* Dieselbe Zeile in den drei Farben der App, unabhängig davon, ob das Gerät hell oder dunkel eingestellt ist. */
+/* Dieselbe Zeile in den drei Farben der App, unabhängig davon, ob das Gerät hell oder dunkel eingestellt ist. Jedes Schema hat
+   einen Rahmen in seinen eigenen Farben. */
 .schemes {
+  max-width: 44rem;
+  margin: 0 0 2rem;
   padding: 0;
   list-style: none;
 }
 
-.scheme {
-  padding: 0.75rem 1.25rem;
-  color: var(--text);
-  background: var(--background);
+.app.scheme {
+  margin-bottom: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.scheme:last-child {
+  margin-bottom: 0;
 }
 
 .scheme .row {
@@ -564,31 +671,349 @@ a:hover {
 }
 
 .scheme-light {
+  color-scheme: light;
   --background: #FBF8F1;
+  --surface: #F0EBDF;
   --text: #12172B;
   --muted: #3F465E;
   --border: #525970;
+  --rule: #8A8472;
   --accent: #0B3FA8;
+  --on-accent: #FFFFFF;
+  --warning: #9C2A16;
 }
 
 .scheme-dark {
+  color-scheme: dark;
   --background: #14171F;
+  --surface: #222632;
   --text: #F5F1E8;
   --muted: #CBC7BD;
   --border: #A0A6B8;
+  --rule: #6F7690;
   --accent: #9CC0FF;
+  --on-accent: #0E1220;
+  --warning: #FFA08F;
 }
 
 .scheme-yellow {
+  color-scheme: dark;
   --background: #000000;
+  --surface: #161616;
   --text: #FFE600;
   --muted: #D4C200;
+  --border: #FFE600;
+  --rule: #998A00;
   --accent: #FFFFFF;
+  --on-accent: #000000;
+  --warning: #FFB3A6;
 }
 
 /* Wie in der App: In diesem Schema gibt es nur zwei Farben. */
 .scheme-yellow .swatch {
   display: none;
+}
+
+.app.scheme-yellow {
+  border-top-color: var(--border);
+}
+
+/*
+ * Der Beispieltag zum Bedienen (tools/website-demo.ts), gestaltet wie die App. Jede Zeile mit einem Termin ist eine
+ * Schaltfläche, das zeigt der Strich unter ihrem Titel. Darunter steht, was AgendaTakt nach dem Speichern sagt.
+ */
+.try {
+  margin-bottom: 1rem;
+  line-height: 1.45;
+}
+
+.open {
+  display: block;
+  width: 100%;
+}
+
+.open:hover {
+  background: var(--surface);
+}
+
+.open .title {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.said {
+  margin: 0;
+  padding: 0.7rem 0;
+  border-top: 2px solid var(--border);
+  font-weight: 700;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 1rem 0 0;
+  padding: 0.4rem min(0.9rem, 4vw) 0.7rem;
+  border: 2px solid var(--rule);
+}
+
+legend {
+  max-width: 100%;
+  padding: 0 0.4rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0.3rem 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.choice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: max(2.2rem, 44px);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Selbst gezeichnet wie in der App: Der Rand der eigenen Auswahlschalter eines Browsers ist im Dunkeln kaum zu sehen. */
+input[type='radio'] {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type='radio']:checked {
+  border-color: var(--accent);
+}
+
+input[type='radio']:checked::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Der geöffnete Termin: ein kräftiger Rahmen statt eines Schattens. Die Seite dahinter rollt nicht mit, und wo ihre
+   Bildlaufleiste war, bleibt der Platz frei, dunkel wie die übrige Seite. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  background: #000000;
+  scrollbar-gutter: stable;
+}
+
+dialog {
+  width: min(40rem, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: min(1.25rem, 5vw) min(1.5rem, 5vw) min(1.5rem, 6vw);
+  border: 3px solid var(--text);
+  color: var(--text);
+  background: var(--background);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+
+dialog h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.6rem;
+}
+
+/* So breit wie ihr Text, damit der Fokusrahmen ihn umschliesst. */
+dialog h3 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+dialog p {
+  max-width: none;
+  margin: 0 0 0.75rem;
+}
+
+dialog .row {
+  border: 1px solid var(--rule);
+  border-width: 1px 0;
+}
+
+.date,
+.field label {
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+form + .hint {
+  margin: 1rem 0 0;
+}
+
+input[type='text'] {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  color: inherit;
+  background: var(--background);
+  font: inherit;
+  scroll-margin: 4rem 1rem 1rem;
+}
+
+/* Ein Feld mit Fehler: ein dickerer Rahmen und darum ein zweiter, damit man es auch ohne Farbe erkennt. */
+input[aria-invalid] {
+  border: 3px solid var(--warning);
+  outline: 2px solid var(--warning);
+  outline-offset: 2px;
+}
+
+input[aria-invalid]:focus-visible {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.2rem;
+}
+
+.notice {
+  padding: 0.5rem min(0.75rem, 3vw);
+  border: 2px solid var(--warning);
+  border-left-width: min(0.8rem, 4vw);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Breite Fenster, ab 1152 Pixeln: zwei Spalten, im Einstieg und bei jedem Beispiel dieselben. Links steht immer der Text,
+   rechts die App. */
+@container (min-width: 57.6rem) {
+  .hero,
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+
+  .hero {
+    padding: 1.25rem var(--edge) 2.5rem;
+    background: var(--band);
+  }
+
+  .hero > .intro {
+    padding: 1.5rem 0 0;
+    border: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  }
+
+  .sample {
+    --focus: var(--signal);
+    margin: 0;
+  }
+
+  .sample > h2 {
+    margin: 0 0 0.75rem;
+    color: var(--on-band);
+    font-size: 1.3rem;
+  }
+
+  .try {
+    max-width: 34rem;
+    color: var(--on-band);
+  }
+
+  .sample > .app {
+    border-color: var(--background);
+  }
+
+  .sample .day {
+    font-size: 1.2rem;
+  }
+
+  /* Bricht die Überschrift des Tages um, dann nach dem Datum. */
+  .day span {
+    white-space: nowrap;
+  }
+
+  /* Etwas enger, damit man auch auf einem Laptop ohne Rollen die ersten Zeilen sieht. */
+  .sample .row .visual {
+    grid-template-columns: 0.8rem 6.4rem minmax(0, 1fr);
+    column-gap: 0.8rem;
+    padding: 0.55rem 0;
+  }
+
+  .sample .gap .visual {
+    grid-template-columns: 0.8rem auto minmax(0, 1fr);
+    padding: 0.25rem 0;
+  }
+
+  .pair {
+    grid-template-rows: auto 1fr;
+    margin-bottom: 3.25rem;
+  }
+
+  .pair > * {
+    grid-column: 1;
+  }
+
+  .pair > .app,
+  .pair > .schemes {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: none;
+    margin: 0.3rem 0 0;
+  }
+
+  .pair h3 {
+    margin-top: 0;
+  }
+
+  .pair > p:last-child,
+  .pair > div:first-child:nth-last-child(2) > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Wo nicht alles nebeneinander Platz hat, stehen Zeichen, Name und Startseite allein auf der ersten Zeile. Die übrigen Links
+   darunter beginnen an derselben Kante wie das Zeichen. */
+@media (max-width: 52rem) {
+  .pages {
+    margin-left: calc(-0.75rem - 2px);
+  }
+
+  .brand {
+    flex-basis: 100%;
+    padding-left: calc(0.75rem + 2px);
+  }
 }
 
 /* Wenig Platz, auf dem Handy oder stark vergrössert: Die Uhrzeit steht über dem Titel. */
@@ -598,23 +1023,30 @@ a:hover {
     font-size: max(1.15rem, min(7.4vw, 1.7rem));
   }
 
-  .app {
-    padding-left: 0.8rem;
-    padding-right: 0.8rem;
+  .sample > h2 {
+    font-size: 1.4rem;
   }
 
-  .schemes {
-    padding: 0;
-  }
-
-  .scheme {
-    padding-left: 0.8rem;
-    padding-right: 0.8rem;
+  /* Bei sehr grosser Schrift wachsen Rand, Balken und Abstand nicht mit: Der Platz gehört der Uhrzeit. */
+  .app,
+  .app.rows {
+    padding-left: min(0.8rem, 5vw);
+    padding-right: min(0.8rem, 5vw);
   }
 
   .row .visual {
-    grid-template-columns: 0.8rem minmax(0, 1fr);
-    column-gap: 0.8rem;
+    grid-template-columns: min(0.8rem, 5vw) minmax(0, 1fr);
+    column-gap: min(0.8rem, 5vw);
+  }
+
+  .busy .visual::before,
+  .conflict .visual::before {
+    border-left-width: min(0.8rem, 5vw);
+  }
+
+  .points,
+  .jumps {
+    padding-left: min(1.4em, 8vw);
   }
 
   .row .visual::before {
@@ -632,6 +1064,16 @@ a:hover {
     grid-column: 2;
   }
 
+  /* Die Überschneidung steht hier gleich unter dem Titel, wie in der App: Durch einen kleinen Ausschnitt sieht man sonst den
+     Titel oder die Warnung, aber nicht beides. */
+  .row .warning {
+    order: 1;
+  }
+
+  .row .details {
+    order: 2;
+  }
+
   /* Freie Zeit hat keinen Balken und beginnt deshalb an der Kante. */
   .gap .time,
   .gap .body {
@@ -639,21 +1081,19 @@ a:hover {
   }
 }
 
-/* Wo nicht alles nebeneinander Platz hat, stehen Zeichen, Name und Startseite allein auf der ersten Zeile. */
-@media (max-width: 52rem) {
-  .brand {
-    flex-basis: 100%;
-  }
-}
-
-/* Auf dem Handy haben so die drei übrigen Links auf einer Zeile Platz. */
-@media (max-width: 26rem) {
+/* Auf dem Handy haben die drei übrigen Links auf einer Zeile Platz, von 320 Pixeln an und mit jeder gewöhnlichen Schrift. */
+@media (max-width: 32rem) {
   .pages {
     column-gap: 0.25rem;
+    margin-left: calc(-0.25rem - 2px);
+  }
+
+  .brand {
+    padding-left: calc(0.25rem + 2px);
   }
 
   .pages a {
-    padding: 0 0.4rem;
+    padding: 0 0.25rem;
   }
 
   .pages a:focus-visible {
@@ -662,13 +1102,14 @@ a:hover {
 
   /* Der Fokusrahmen hat hier keinen Abstand. Ohne diesen Rand klebte er am Zeichen und am letzten Buchstaben. */
   .band .pages .logo-link {
-    margin: 0 -0.2rem;
+    max-width: 100%;
+    margin: 0 0 0 -0.2rem;
     padding: 0 0.2rem;
-    font-size: 1.2rem;
+    font-size: min(1.2rem, 13vw);
   }
 
   .pages .home {
-    margin-left: 0.25rem;
+    margin-left: 0.05rem;
   }
 
   .logo {
@@ -681,13 +1122,13 @@ a:hover {
 
 @media (max-width: 20rem) {
   :root {
-    --edge: 0.75rem;
+    --edge: min(0.75rem, 4.5vw);
     font-size: 112.5%;
   }
 
   .button {
-    padding-left: 0.7rem;
-    padding-right: 0.7rem;
+    padding-left: min(0.7rem, 5vw);
+    padding-right: min(0.7rem, 5vw);
   }
 }
 
@@ -716,11 +1157,14 @@ a:hover {
   }
 
   .button {
-    border-color: LinkText;
+    border: 3px solid LinkText;
+    background: none;
   }
 
+  /* Die Farben bestimmt hier Windows, eine andere Wahl bliebe ohne Wirkung. */
   .swatch,
-  .scheme .row {
+  .scheme .row,
+  fieldset {
     display: none;
   }
 }
@@ -730,11 +1174,16 @@ a:hover {
     --background: #FFFFFF;
   }
 
+  .hero,
   .band,
   .band .button {
     border-color: #000000;
     color: #000000;
     background: none;
+  }
+
+  .sample > h2 {
+    color: #000000;
   }
 
   .logo-dot {
@@ -749,7 +1198,10 @@ a:hover {
   .all,
   .pages li:not(.brand),
   .pages .home,
-  .question button::before {
+  .question button::before,
+  .try,
+  .second,
+  fieldset {
     display: none;
   }
 

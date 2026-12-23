@@ -5,6 +5,9 @@
  * der Überschrift und ist dort allein. Nie umgekehrt: Steht eine Überschrift in einer Schaltfläche oder in summary, kann der
  * Screenreader sie verlieren, und die Fragen fehlen unter den Überschriften.
  *
+ * Führt die Adresse zu einer Frage, etwa von der Seite Download, steht ihre Antwort offen da. Führt sie zu einem Thema, stehen
+ * alle seine Antworten offen da: So kann man einen Link weiterschicken, und wer ihn bekommt, liest gleich weiter.
+ *
  * Ohne dieses Skript sind die Fragen gewöhnliche Überschriften, und alle Antworten stehen offen da. Es lädt nichts nach, merkt
  * sich nichts und schickt nichts.
  */
@@ -12,10 +15,16 @@
 
 {
   const all = document.querySelector('.all button');
+  const said = document.querySelector('.all [role="status"]');
   const isOpen = ({ button }) => button.getAttribute('aria-expanded') === 'true';
 
-  const questions = [...document.querySelectorAll('.answer')].map((answer, index) => {
-    const heading = answer.previousElementSibling;
+  let topic = null;
+  const questions = [...document.querySelectorAll('main > h2, main > .answer')].flatMap((element) => {
+    if (element.matches('h2')) {
+      topic = element.id;
+      return [];
+    }
+    const heading = element.previousElementSibling;
     const button = document.createElement('button');
     button.type = 'button';
     button.append(...heading.childNodes);
@@ -25,9 +34,11 @@
     heading.removeAttribute('tabindex');
     heading.className = 'question';
     heading.append(button);
+    return [{ button, answer: element, topic }];
+  });
+  questions.forEach(({ button, answer }, index) => {
     answer.id = `antwort${index + 1}`;
     button.setAttribute('aria-controls', answer.id);
-    return { button, answer };
   });
 
   const show = (question, open) => {
@@ -35,16 +46,17 @@
     // "until-found": Die Suche des Browsers findet auch, was in einer geschlossenen Antwort steht, und öffnet sie.
     if (open) question.answer.removeAttribute('hidden');
     else question.answer.setAttribute('hidden', 'until-found');
-    all.setAttribute('aria-expanded', String(questions.every(isOpen)));
+    all.textContent = questions.every(isOpen) ? 'Alle Antworten schliessen' : 'Alle Antworten öffnen';
   };
 
-  /** Führt die Adresse zu einer Frage, etwa von der Seite Download, steht ihre Antwort offen da. */
   const openLinked = () => {
-    const question = questions.find(({ button }) => button.id && location.hash === `#${button.id}`);
-    if (!question) return;
-    show(question, true);
-    question.button.focus();
-    question.button.scrollIntoView();
+    const id = location.hash.slice(1);
+    const linked = id ? questions.filter((question) => question.button.id === id || question.topic === id) : [];
+    if (linked.length === 0) return;
+    for (const question of linked) show(question, true);
+    const target = document.getElementById(id);
+    target.focus();
+    target.scrollIntoView();
   };
 
   for (const question of questions) {
@@ -52,11 +64,22 @@
     question.button.addEventListener('click', () => show(question, !isOpen(question)));
     question.answer.addEventListener('beforematch', () => show(question, true));
   }
+
+  let clearing = 0;
   all.addEventListener('click', () => {
     const open = !questions.every(isOpen);
     for (const question of questions) show(question, open);
+    // Sagt, was geschehen ist: Dass die Schaltfläche jetzt anders heisst, meldet nicht jeder Screenreader.
+    said.textContent = open ? 'Alle Antworten sind offen.' : 'Alle Antworten sind geschlossen.';
+    clearTimeout(clearing);
+    clearing = setTimeout(() => { said.textContent = ''; }, 6000);
   });
   all.parentElement.hidden = false;
+
   openLinked();
   addEventListener('hashchange', openLinked);
+  // Zum zweiten Mal auf denselben Link gedrückt, ändert sich die Adresse nicht mehr.
+  addEventListener('click', ({ target }) => {
+    if (target.closest?.('a[href^="#"]')?.hash === location.hash) openLinked();
+  });
 }

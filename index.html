@@ -6,32 +6,45 @@
 <meta name="color-scheme" content="light dark">
 <title>AgendaTakt - der barrierefreiste Kalender der Welt</title>
 <meta name="description" content="Alle Kalender in einer Liste, die ein Screenreader Zeile für Zeile vorliest und die auch in grosser Schrift übersichtlich bleibt.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgendaTakt">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="AgendaTakt - der barrierefreiste Kalender der Welt">
+<meta property="og:description" content="Alle Kalender in einer Liste, die ein Screenreader Zeile für Zeile vorliest und die auch in grosser Schrift übersichtlich bleibt.">
+<meta property="og:url" content="https://agendatakt.ch/">
+<meta property="og:image" content="https://agendatakt.ch/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Das Logo von AgendaTakt und der Satz: Dein Kalender, Zeile für Zeile.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="beispiel.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<div class="band top">
+<nav class="band top">
 <ul class="pages" role="list">
 <li class="brand"><a class="logo-link" href="index.html"><span role="img" aria-label="Logo AgendaTakt, zurück zur Startseite"><svg class="logo" viewBox="4 9 56 46" aria-hidden="true" focusable="false"><path class="logo-letter" fill-rule="evenodd" d="M13 54L29.5 10L42.5 10L59 54L46 54L43 46L29 46L26 54zM36 27.33L32 38L40 38z"/><circle class="logo-dot" cx="13" cy="18" r="8"/></svg>AgendaTakt</span></a> <a class="home" href="index.html" aria-current="page">Startseite</a></li>
 <li><a href="test.html">Download</a></li>
 <li><a href="fragen.html">Fragen</a></li>
 <li><a href="datenschutz.html">Datenschutz</a></li>
 </ul>
-</div>
-<div class="content">
-<div class="band head">
+</nav>
+<main>
+<div class="hero">
+<div class="band head intro">
 <h1 id="inhalt" tabindex="-1">Dein Kalender, Zeile für Zeile.</h1>
-<p class="lead">AgendaTakt ist eine Kalenderapp für Windows. Sie legt alle deine Kalender in eine einzige Liste, nach der Zeit geordnet. Gemacht für Menschen, die mit einem Screenreader arbeiten, und für alle, die grosse Schrift und klare Farben brauchen.</p>
+<p class="lead">AgendaTakt ist eine Kalenderapp für Windows. Termine aus Outlook, Google und Apple stehen in einer einzigen Liste, gemacht für Screenreader und grosse Schrift.</p>
 <p><a class="button" href="test.html">Zum Download</a></p>
 <p>Kostenlos, für Windows 10 und 11.</p>
+<p><a class="alone" href="#beispieltag">Zum Beispieltag</a></p>
 </div>
-
-<h2>Ein Tag in AgendaTakt</h2>
-<p>So steht ein Tag in der App, Wort für Wort. Die Termine sind erfunden. Jede Zeile ist für sich vollständig: Zeit, Titel, Kalender, Status und Ort. Auch freie Zeit und Überschneidungen stehen in Worten da.</p>
+<div class="sample">
+<h2 id="beispieltag" tabindex="-1">Ein Tag in AgendaTakt, mit erfundenen Terminen</h2>
+<p class="try" hidden>Probier es aus: Öffne einen Termin und ändere seine Zeit. Gespeichert und verschickt wird nichts.</p>
 <div class="app">
-<h3 class="day">Donnerstag, 14. Januar. 3 Termine, 1 Überschneidung.</h3>
+<h3 class="day"><span>Donnerstag, 14. Januar.</span> <span>3 Termine, 1 Überschneidung.</span></h3>
 <ul class="rows" role="list">
 <li class="row gap"><span class="spoken">07:00 bis 09:00, 2 Stunden, nichts belegt</span><span class="visual" aria-hidden="true"><span class="time"><b>07:00</b> bis 09:00</span><span class="body"><span class="title">2 Stunden, nichts belegt</span></span></span></li>
 <li class="row busy"><span class="spoken">09:00 bis 10:30, Teamsitzung, Kalender Geschäft, Status gebucht, erstellt von Anna Muster, Ort: Sitzungszimmer 2</span><span class="visual" aria-hidden="true"><span class="time"><b>09:00</b> bis 10:30</span><span class="body"><span class="title">Teamsitzung</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status gebucht, erstellt von Anna Muster</span><span class="details">Ort: Sitzungszimmer 2</span></span></span></li>
@@ -41,23 +54,62 @@
 <li class="row gap"><span class="spoken">15:30 bis 22:00, 6 Stunden 30 Minuten, nichts belegt</span><span class="visual" aria-hidden="true"><span class="time"><b>15:30</b> bis 22:00</span><span class="body"><span class="title">6 Stunden 30 Minuten, nichts belegt</span></span></span></li>
 </ul>
 </div>
+</div>
+</div>
+
+<h2>So liest du den Tag</h2>
+<p>Das macht AgendaTakt anders: Freie Zeit und Überschneidungen stehen in Worten da, und alle deine Konten in einer einzigen Liste. Jede Zeile ist für sich vollständig: Zeit, Titel, Kalender, Status und Ort.</p>
 <p>Ein Screenreader ist ein Programm, das vorliest, was auf dem Bildschirm steht, oder es in Blindenschrift ausgibt. Diese Zeilen liest er hier mit denselben Worten vor wie in der App.</p>
 <p>Fürs Auge steht links ein Balken. Gefüllt heisst: Der Termin belegt deine Zeit. Zwei Striche heissen: Er überschneidet sich mit einem anderen. Bei freier Zeit fehlt der Balken.</p>
 
+<h2>Mit wenig Sehvermögen</h2>
+<div class="pair">
+<div>
+<p>Die Schrift wächst in acht Stufen bis auf das Vierfache, und nichts ragt seitlich aus dem Fenster. Nichts ist nur an der Farbe zu erkennen.</p>
+<p>Ein Kontrastdesign von Windows übernimmt AgendaTakt von selbst. Sonst wählst du eines von drei Farbschemata:</p>
+</div>
+<ul class="schemes" role="list">
+<li class="app scheme scheme-light"><b>Hell:</b> fast schwarze Schrift auf warmem Weiss.<span class="row busy"><span class="visual" aria-hidden="true"><span class="time"><b>09:00</b> bis 10:30</span><span class="body"><span class="title">Teamsitzung</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status gebucht</span></span></span></span></li>
+<li class="app scheme scheme-dark"><b>Dunkel:</b> helle Schrift auf Anthrazit, wenn dich helles Licht blendet.<span class="row busy"><span class="visual" aria-hidden="true"><span class="time"><b>09:00</b> bis 10:30</span><span class="body"><span class="title">Teamsitzung</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status gebucht</span></span></span></span></li>
+<li class="app scheme scheme-yellow"><b>Gelb auf Schwarz:</b> für alle, die so am besten lesen.<span class="row busy"><span class="visual" aria-hidden="true"><span class="time"><b>09:00</b> bis 10:30</span><span class="body"><span class="title">Teamsitzung</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status gebucht</span></span></span></span></li>
+</ul>
+</div>
+
 <h2>Was du damit machst</h2>
+<div class="pair">
+<div>
 <h3>Termine eintragen</h3>
 <p>Schreib das Datum, wie du es sagst: "nächsten Dienstag", "übermorgen" oder "14.1.". Bei der Zeit versteht AgendaTakt auch "halb 10". Ist die Zeit schon belegt, erfährst du es, bevor etwas gespeichert ist. Danach sagt AgendaTakt, was jetzt im Kalender steht:</p>
+</div>
 <p class="app line"><b>Zahnarzt, Donnerstag, 14. Januar, 14:00 bis 15:00, Kalender Privat, angelegt.</b></p>
+</div>
+<div class="pair">
+<div>
 <h3>Einladungen beantworten</h3>
 <p>Neue Einladungen stehen über der Liste, bei Outlook auch Änderungen und Absagen. Verschiebt jemand eine Besprechung, stehen die neue und die bisherige Zeit in derselben Zeile:</p>
+</div>
 <p class="app line"><span class="spoken">Geändert: Budgetrunde, Montag, 18. Januar, 14:00 bis 15:00, vorher 10:00 bis 11:00, erstellt von Peter Beispiel, Ort: Sitzungszimmer 3, eingegangen heute um 09:12</span><span class="visual" aria-hidden="true"><span class="title">Geändert: Budgetrunde</span><span>Montag, 18. Januar, 14:00 bis 15:00</span><span>vorher 10:00 bis 11:00</span><span class="details">erstellt von Peter Beispiel, Ort: Sitzungszimmer 3, eingegangen heute um 09:12</span></span></p>
 <p>Zusagen oder absagen kannst du gleich in AgendaTakt. Bevor eine Nachricht rausgeht, sagt es dir, wer sie bekommt.</p>
+</div>
+<div class="pair">
+<div>
 <h3>Gemeinsame freie Zeit finden</h3>
 <p>Du nennst die Personen, die Dauer und die Tage. AgendaTakt sagt dir, wann alle können:</p>
+</div>
 <p class="app line"><span class="spoken">Donnerstag, 21. Januar, 10:00 bis 11:30, 1 Stunde 30 Minuten frei</span><span class="visual" aria-hidden="true"><span class="title">Donnerstag, 21. Januar, 10:00 bis 11:30</span><span>1 Stunde 30 Minuten frei</span></span></p>
 <p>Geht es nirgends auf, nennt es die Zeiten, zu denen nur eine Person nicht kann. Wann andere frei sind, weiss AgendaTakt aus Outlook, und dort findet es auch einen freien Raum.</p>
+</div>
+<div class="pair">
+<div>
 <h3>Privates und Geschäft trennen</h3>
-<p>Steht ein privater Termin in Google, trägt AgendaTakt dieselbe Zeit auf Wunsch in Outlook als "Nicht verfügbar" ein. Im Geschäft sieht man dann, dass du nicht frei bist, aber nicht weshalb. Verschiebst du den Termin, zieht der Eintrag in Outlook nach.</p>
+<p>Steht ein privater Termin in Google, trägt AgendaTakt dieselbe Zeit auf Wunsch in Outlook ein. Im Geschäft sieht man dann nur "Nicht verfügbar", nicht weshalb. In deiner Liste stehen beide Einträge untereinander:</p>
+</div>
+<ul class="app rows" role="list">
+<li class="row busy"><span class="spoken">14:00 bis 15:00, Zahnarzt, Kalender Privat, Status gebucht</span><span class="visual" aria-hidden="true"><span class="time"><b>14:00</b> bis 15:00</span><span class="body"><span class="title">Zahnarzt</span><span class="details"><i class="swatch orange"></i>Kalender Privat, Status gebucht</span></span></span></li>
+<li class="row free"><span class="spoken">14:00 bis 15:00, Nicht verfügbar, Kalender Geschäft, Status abwesend, Platzhalter für Zahnarzt</span><span class="visual" aria-hidden="true"><span class="time"><b>14:00</b> bis 15:00</span><span class="body"><span class="title">Nicht verfügbar</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status abwesend, Platzhalter für Zahnarzt</span></span></span></li>
+</ul>
+<p>Verschiebst du den Termin, zieht der Eintrag in Outlook nach. Sein Balken ist leer, weil er deine Zeit nicht doppelt belegt.</p>
+</div>
 <h3>Suchen</h3>
 <p>AgendaTakt sucht in allen Kalendern deiner Liste zugleich, ein Jahr zurück und ein Jahr voraus. Was noch kommt, steht zuerst, danach das Vergangene.</p>
 <h3>Und sonst</h3>
@@ -70,14 +122,6 @@
 <li>Einen Tag, eine Woche oder einen Monat zeigen, jeden Tag mit einer eigenen Überschrift.</li>
 </ul>
 <p>Alles geht mit der Tastatur.</p>
-
-<h2>Mit wenig Sehvermögen</h2>
-<p>Die Schrift wächst in acht Stufen bis auf das Vierfache, und nichts ragt seitlich aus dem Fenster. Nichts ist nur an der Farbe zu erkennen. Ein Kontrastdesign von Windows übernimmt AgendaTakt von selbst, sonst wählst du eines von drei Farbschemata:</p>
-<ul class="app schemes" role="list">
-<li class="scheme scheme-light"><b>Hell:</b> fast schwarze Schrift auf warmem Weiss.<span class="row busy"><span class="visual" aria-hidden="true"><span class="time"><b>09:00</b> bis 10:30</span><span class="body"><span class="title">Teamsitzung</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status gebucht</span></span></span></span></li>
-<li class="scheme scheme-dark"><b>Dunkel:</b> helle Schrift auf Anthrazit, wenn dich helles Licht blendet.<span class="row busy"><span class="visual" aria-hidden="true"><span class="time"><b>09:00</b> bis 10:30</span><span class="body"><span class="title">Teamsitzung</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status gebucht</span></span></span></span></li>
-<li class="scheme scheme-yellow"><b>Gelb auf Schwarz:</b> für alle, die so am besten lesen.<span class="row busy"><span class="visual" aria-hidden="true"><span class="time"><b>09:00</b> bis 10:30</span><span class="body"><span class="title">Teamsitzung</span><span class="details"><i class="swatch blue"></i>Kalender Geschäft, Status gebucht</span></span></span></span></li>
-</ul>
 
 <h2>Welche Kalender</h2>
 <h3>Outlook</h3>
@@ -105,12 +149,11 @@
 <h2>Ausprobieren</h2>
 <p>Installiert wird nichts: Du packst einen Ordner aus und startest darin AgendaTakt. Die Seite Download führt dich Schritt für Schritt durch. Antworten auf häufige Fragen stehen unter <a href="fragen.html">Fragen</a>.</p>
 <p><a class="button" href="test.html">Zum Download</a></p>
-
-<div class="band foot">
+</main>
+<footer class="band foot">
 <h2>Kontakt</h2>
 <p>Herausgeber: Mo Sherif, 8600 Dübendorf</p>
 <p>Mail: <a href="mailto:agendatakt@gmail.com">agendatakt@gmail.com</a></p>
-</div>
-</div>
+</footer>
 </body>
 </html>
