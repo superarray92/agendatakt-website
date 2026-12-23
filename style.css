@@ -522,6 +522,13 @@ main > .band + p {
   font-size: 1.4rem;
 }
 
+/* Bricht die Überschrift des Tages um, dann zuerst nach dem Datum. */
+.day span {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .rows {
   margin-top: 0;
   padding: 0;
@@ -719,8 +726,8 @@ main > .band + p {
 }
 
 /*
- * Der Beispieltag zum Bedienen (tools/website-demo.ts), gestaltet wie die App. Jede Zeile mit einem Termin ist eine
- * Schaltfläche, das zeigt der Strich unter ihrem Titel. Darunter steht, was AgendaTakt nach dem Speichern sagt.
+ * Der Beispieltag zum Bedienen (tools/website-demo.ts), gestaltet wie die App. Jede Zeile ist eine Schaltfläche, das zeigt der
+ * Strich unter ihrem Titel, bei freier Zeit dazu ein Plus. Darunter steht, was AgendaTakt nach dem Speichern sagt.
  */
 .try {
   margin-bottom: 1rem;
@@ -740,6 +747,16 @@ main > .band + p {
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
+}
+
+/* In der Farbe von allem, was man bedienen kann, über die Schriftfarbe: So geht es in den Kontrastdesigns von Windows mit. */
+.plus {
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: 0.4em;
+  color: var(--accent);
+  fill: currentColor;
+  vertical-align: -0.2em;
 }
 
 .said {
@@ -849,6 +866,11 @@ dialog p {
   margin: 0 0 0.75rem;
 }
 
+/* "Neuer Termin" beginnt mit einem Satz statt mit einer Überschrift. */
+dialog h2 + p {
+  margin-top: 0.6rem;
+}
+
 dialog .row {
   border: 1px solid var(--rule);
   border-width: 1px 0;
@@ -875,7 +897,6 @@ form + .hint {
 input[type='text'] {
   display: block;
   width: 100%;
-  max-width: 14rem;
   min-height: 2.75rem;
   padding: 0.35rem 0.6rem;
   border: 2px solid var(--border);
@@ -884,6 +905,11 @@ input[type='text'] {
   background: var(--background);
   font: inherit;
   scroll-margin: 4rem 1rem 1rem;
+}
+
+/* Datum und Uhrzeit sind kurz, der Titel nimmt die ganze Breite. */
+input.short {
+  max-width: 14rem;
 }
 
 /* Ein Feld mit Fehler: ein dickerer Rahmen und darum ein zweiter, damit man es auch ohne Farbe erkennt. */
@@ -959,11 +985,6 @@ input[aria-invalid]:focus-visible {
     font-size: 1.2rem;
   }
 
-  /* Bricht die Überschrift des Tages um, dann nach dem Datum. */
-  .day span {
-    white-space: nowrap;
-  }
-
   /* Etwas enger, damit man auch auf einem Laptop ohne Rollen die ersten Zeilen sieht. */
   .sample .row .visual {
     grid-template-columns: 0.8rem 6.4rem minmax(0, 1fr);
@@ -973,7 +994,11 @@ input[aria-invalid]:focus-visible {
 
   .sample .gap .visual {
     grid-template-columns: 0.8rem auto minmax(0, 1fr);
-    padding: 0.25rem 0;
+    padding: 0.35rem 0;
+  }
+
+  .sample .gap .open {
+    min-height: 0;
   }
 
   .pair {
@@ -1159,6 +1184,11 @@ input[aria-invalid]:focus-visible {
   .button {
     border: 3px solid LinkText;
     background: none;
+  }
+
+  /* Eine selbst gesetzte Farbe an einem Zeichen ersetzt Windows nicht, eine geerbte schon. */
+  .plus {
+    color: inherit;
   }
 
   /* Die Farben bestimmt hier Windows, eine andere Wahl bliebe ohne Wirkung. */
