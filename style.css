@@ -258,13 +258,23 @@ a.second {
   border-color: var(--on-band);
 }
 
-.pages {
+/* Oben links steht das Logo für sich, daneben die Liste der Seiten. Reicht der Platz nicht für beides, steht sie darunter. */
+.top {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  gap: 0.4rem 3.5rem;
+}
+
+.pages {
+  /* Der Rand links und rechts in jedem Link. Auf einem Tablet schmaler, damit alle fünf auf eine Zeile passen. */
+  --side: min(0.75rem, 1.6vw);
+  display: flex;
+  flex-wrap: wrap;
   /* Der Fokusrahmen eines Links berührt den nächsten nicht. */
-  gap: 0.25rem 0.75rem;
-  margin: 0;
+  gap: 0.25rem 0.5rem;
+  /* Unter dem Logo beginnt der Text des ersten Links an derselben Kante wie das Zeichen. */
+  margin: 0 0 0 calc(-2px - var(--side));
   padding: 0;
   list-style: none;
 }
@@ -273,7 +283,7 @@ a.second {
   display: flex;
   align-items: center;
   min-height: min(2.75rem, 55px);
-  padding: 0 0.75rem;
+  padding: 0 var(--side);
   border: 2px solid transparent;
   text-underline-offset: 0.25em;
 }
@@ -288,23 +298,14 @@ a.second {
 
 /*
  * Das Logo: Zeichen und Name sind ein Link und darin eine einzige Grafik, damit der Screenreader sie mit der Taste für Grafiken
- * findet. Das Wort "Startseite" daneben ist ein eigener Link. Stünde es im selben, wären im Namen des Logos andere Wörter
+ * findet. Der Link "Startseite" in der Liste ist ein eigener. Stünde das Wort im Logo, wären in dessen Namen andere Wörter
  * zwischen den sichtbaren, und wer den Computer mit der Stimme bedient, träfe ihn nicht (WCAG 2.5.3, Fehler F96).
  */
-.band .pages .logo-link {
-  display: inline-block;
-  min-height: 0;
-  padding: 0;
-  border: 0;
+.logo-link {
   font-size: 1.3rem;
   font-weight: 700;
   line-height: min(2.75rem, 55px);
   text-decoration: none;
-}
-
-.pages .home {
-  display: inline-flex;
-  margin-left: 1rem;
 }
 
 .logo {
@@ -1086,19 +1087,6 @@ input[aria-invalid]:focus-visible {
   }
 }
 
-/* Wo nicht alles nebeneinander Platz hat, stehen Zeichen, Name und Startseite allein auf der ersten Zeile. Die übrigen Links
-   darunter beginnen an derselben Kante wie das Zeichen. */
-@media (max-width: 52rem) {
-  .pages {
-    margin-left: calc(-0.75rem - 2px);
-  }
-
-  .brand {
-    flex-basis: 100%;
-    padding-left: calc(0.75rem + 2px);
-  }
-}
-
 /* Wenig Platz, auf dem Handy oder stark vergrössert: Die Uhrzeit steht über dem Titel. */
 @media (max-width: 40rem) {
   h2 {
@@ -1130,17 +1118,6 @@ input[aria-invalid]:focus-visible {
   .points,
   .jumps {
     padding-left: min(1.4em, 8vw);
-  }
-
-  /* Die vier übrigen Links zu zweit nebeneinander, bei sehr grosser Schrift untereinander. */
-  .pages {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.6rem, 40%)), 1fr));
-    justify-items: start;
-  }
-
-  .brand {
-    grid-column: 1 / -1;
   }
 
   .row .visual::before {
@@ -1178,32 +1155,21 @@ input[aria-invalid]:focus-visible {
 /* Auf dem Handy mit weniger Rand um die Links. */
 @media (max-width: 32rem) {
   .pages {
+    --side: 0.25rem;
     column-gap: 0.25rem;
-    margin-left: calc(-0.25rem - 2px);
   }
 
-  .brand {
-    padding-left: calc(0.25rem + 2px);
-  }
-
-  .pages a {
-    padding: 0 0.25rem;
-  }
-
+  .logo-link:focus-visible,
   .pages a:focus-visible {
     outline-offset: 0;
   }
 
   /* Der Fokusrahmen hat hier keinen Abstand. Ohne diesen Rand klebte er am Zeichen und am letzten Buchstaben. */
-  .band .pages .logo-link {
+  .logo-link {
     max-width: 100%;
-    margin: 0 0 0 -0.2rem;
+    margin-left: -0.2rem;
     padding: 0 0.2rem;
     font-size: min(1.2rem, 13vw);
-  }
-
-  .pages .home {
-    margin-left: 0.05rem;
   }
 
   .logo {
@@ -1295,8 +1261,7 @@ input[aria-invalid]:focus-visible {
 
   .skip,
   .all,
-  .pages li:not(.brand),
-  .pages .home,
+  .pages,
   .question button::before,
   .try,
   .second,
