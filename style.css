@@ -226,6 +226,15 @@ button {
   text-underline-offset: 0.2em;
 }
 
+/* Neben einer gefüllten Schaltfläche steht ihr Wort auf derselben Höhe. */
+a.second {
+  display: inline-block;
+  max-width: 100%;
+  line-height: inherit;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
 .band .button {
   border-color: var(--signal);
   color: var(--on-signal);
@@ -243,6 +252,10 @@ button {
 
 .band a:not(.button) {
   color: inherit;
+}
+
+.band .second {
+  border-color: var(--on-band);
 }
 
 .pages {
@@ -726,6 +739,51 @@ main > .band + p {
 }
 
 /*
+ * Aufgaben zum Ausprobieren (ausprobieren.html): Jede Zeile führt in den Kalender, gleich an die richtige Stelle. Der Link ist nur
+ * der Titel, damit ihn der Screenreader kurz nennt; anklicken lässt sich die ganze Zeile.
+ */
+.app.tasks {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  list-style: none;
+}
+
+.tasks li {
+  position: relative;
+  padding: 0.5rem 0 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tasks li:last-child {
+  border-bottom: 0;
+}
+
+.tasks li:hover {
+  background: var(--surface);
+}
+
+.tasks a {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.3rem 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.tasks a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tasks p {
+  max-width: none;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/*
  * Der Beispieltag zum Bedienen (tools/website-demo.ts), gestaltet wie die App. Jede Zeile ist eine Schaltfläche, das zeigt der
  * Strich unter ihrem Titel, bei freier Zeit dazu ein Plus. Darunter steht, was AgendaTakt nach dem Speichern sagt.
  */
@@ -1074,6 +1132,17 @@ input[aria-invalid]:focus-visible {
     padding-left: min(1.4em, 8vw);
   }
 
+  /* Die vier übrigen Links zu zweit nebeneinander, bei sehr grosser Schrift untereinander. */
+  .pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.6rem, 40%)), 1fr));
+    justify-items: start;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
   .row .visual::before {
     grid-row: 1 / span 2;
   }
@@ -1106,7 +1175,7 @@ input[aria-invalid]:focus-visible {
   }
 }
 
-/* Auf dem Handy haben die drei übrigen Links auf einer Zeile Platz, von 320 Pixeln an und mit jeder gewöhnlichen Schrift. */
+/* Auf dem Handy mit weniger Rand um die Links. */
 @media (max-width: 32rem) {
   .pages {
     column-gap: 0.25rem;
