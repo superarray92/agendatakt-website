@@ -268,8 +268,8 @@ a.second {
 }
 
 .pages {
-  /* Der Rand links und rechts in jedem Link. Auf einem Tablet schmaler, damit alle fünf auf eine Zeile passen. */
-  --side: min(0.75rem, 1.6vw);
+  /* Der Rand links und rechts in jedem Link. */
+  --side: 0.75rem;
   display: flex;
   flex-wrap: wrap;
   /* Der Fokusrahmen eines Links berührt den nächsten nicht. */
@@ -1151,6 +1151,18 @@ input[aria-invalid]:focus-visible {
   .gap .time,
   .gap .body {
     grid-column: 1 / -1;
+  }
+}
+
+/* Passen die sechs Seiten nicht auf eine Zeile, stehen sie in Spalten: auf einem Tablet in drei, auf dem Handy in zwei. So bleibt nie
+   eine allein auf der letzten Zeile. Wie viele Spalten Platz haben, richtet sich nach der Schrift. */
+@media (max-width: 60rem) {
+  .pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.6rem), 1fr));
+    justify-items: start;
+    width: 100%;
+    max-width: 30rem;
   }
 }
 

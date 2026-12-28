@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Alle Funktionen von AgendaTakt</title>
+<meta name="description" content="Was AgendaTakt kann, und was beim Vorlesen anders ist als in Outlook und Google Kalender: freie Zeit und Überschneidungen stehen in Worten da.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgendaTakt">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Alle Funktionen von AgendaTakt">
+<meta property="og:description" content="Was AgendaTakt kann, und was beim Vorlesen anders ist als in Outlook und Google Kalender: freie Zeit und Überschneidungen stehen in Worten da.">
+<meta property="og:url" content="https://agendatakt.ch/funktionen.html">
+<meta property="og:image" content="https://agendatakt.ch/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Das Logo von AgendaTakt und der Satz: Dein Kalender, Zeile für Zeile.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<nav class="band top">
+<a class="logo-link" href="index.html"><span role="img" aria-label="Logo AgendaTakt, zurück zur Startseite"><svg class="logo" viewBox="4 9 56 46" aria-hidden="true" focusable="false"><path class="logo-letter" fill-rule="evenodd" d="M13 54L29.5 10L42.5 10L59 54L46 54L43 46L29 46L26 54zM36 27.33L32 38L40 38z"/><circle class="logo-dot" cx="13" cy="18" r="8"/></svg>AgendaTakt</span></a>
+<ul class="pages" role="list">
+<li><a href="index.html">Startseite</a></li>
+<li><a href="funktionen.html" aria-current="page">Funktionen</a></li>
+<li><a href="ausprobieren.html">Ausprobieren</a></li>
+<li><a href="test.html">Download</a></li>
+<li><a href="fragen.html">Fragen</a></li>
+<li><a href="datenschutz.html">Datenschutz</a></li>
+</ul>
+</nav>
+<main>
+<div class="band head">
+<h1 id="inhalt" tabindex="-1">Was AgendaTakt kann</h1>
+<p class="lead">Alle Funktionen auf einer Seite, und was mit dem Screenreader anders ist als in Outlook und Google Kalender.</p>
+<p class="buttons"><a class="button" href="ausprobieren.html">Im Browser ausprobieren</a></p>
+</div>
+<p>Zu den Abschnitten:</p>
+<ul class="jumps">
+<li><a href="#vergleich">Was anders ist als bei Outlook und Google</a></li>
+<li><a href="#lesen">Den Tag lesen</a></li>
+<li><a href="#eintragen">Termine eintragen und ändern</a></li>
+<li><a href="#besprechungen">Einladungen und Besprechungen</a></li>
+<li><a href="#freie-zeit">Freie Zeit und Räume finden</a></li>
+<li><a href="#suchen">Suchen und blättern</a></li>
+<li><a href="#kalender">Kalender und Konten</a></li>
+<li><a href="#sehen">Grösse, Farben und Zeitstrahl</a></li>
+<li><a href="#tastatur">Screenreader und Tastatur</a></li>
+</ul>
+
+<h2 id="vergleich" tabindex="-1">Was anders ist als bei Outlook und Google</h2>
+<p>Auch Outlook und Google Kalender lassen sich mit einem Screenreader bedienen. Eine Lücke im Tag erkennst du dort aber am leeren Platz, und zwei Termine zur selben Zeit daran, dass sie nebeneinander stehen. Wer das nicht sieht, muss es sich aus den Uhrzeiten zusammenreimen. AgendaTakt schreibt es hin, und so liest es der Screenreader auch vor.</p>
+<div class="pair">
+<div>
+<h3>Wann habe ich frei?</h3>
+<p>In der Tagesansicht von Outlook gehst du mit den Pfeiltasten in halben Stunden durch den Tag. Mit NVDA hörst du dabei zu jeder die Uhrzeit. Von 10:30 bis 14:00 sind das sieben halbe Stunden, und dass sie zusammen frei sind, merkst du dir selbst.</p>
+<p>Google empfiehlt für Screenreader die Terminübersicht, eine Liste der Termine. Von der freien Zeit dazwischen steht in der Anleitung nichts.</p>
+<p>In AgendaTakt ist es eine einzige Zeile. Drückst du darauf die Eingabetaste, trägst du dort gleich etwas ein.</p>
+</div>
+<ul class="app rows" role="list">
+<li class="row gap"><span class="spoken">10:30 bis 14:00, 3 Stunden 30 Minuten, nichts belegt</span><span class="visual" aria-hidden="true"><span class="time"><b>10:30</b> bis 14:00</span><span class="body"><span class="title">3 Stunden 30 Minuten, nichts belegt</span></span></span></li>
+</ul>
+</div>
+<div class="pair">
+<div>
+<h3>Überschneidet sich etwas?</h3>
+<p>Dass du eine Überschneidung hörst, wenn du durch den Tag gehst, steht weder in den Anleitungen von Microsoft noch in der von Google.</p>
+<p>In AgendaTakt steht sie bei beiden Terminen: wann genau und womit.</p>
+</div>
+<ul class="app rows" role="list">
+<li class="row conflict"><span class="spoken">14:00 bis 15:00, Zahnarzt, Kalender Privat, Status gebucht, überschneidet sich 14:30 bis 15:00 mit Elterngespräch, Kalender Familie</span><span class="visual" aria-hidden="true"><span class="time"><b>14:00</b> bis 15:00</span><span class="body"><span class="title">Zahnarzt</span><span class="details"><i class="swatch orange"></i>Kalender Privat, Status gebucht</span><span class="warning"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span>Überschneidet sich 14:30 bis 15:00 mit Elterngespräch, Kalender Familie</span></span></span></span></li>
+</ul>
+</div>
+<div class="pair">
+<div>
+<h3>Wann können alle?</h3>
+<p>Im klassischen Outlook wählt der Terminplanungsassistent die nächste freie Zeit aus. Passt sie dir nicht, rufst du den Befehl noch einmal auf.</p>
+<p>AgendaTakt holt sich die Angaben auch aus Outlook, zeigt aber alle passenden Zeiten auf einmal, jede mit ihrer Länge. Geht es nirgends auf, nennt es die Zeiten, zu denen nur eine Person nicht kann.</p>
+</div>
+<p class="app line"><span class="spoken">Donnerstag, 21. Januar, 10:00 bis 11:30, 1 Stunde 30 Minuten frei</span><span class="visual" aria-hidden="true"><span class="title">Donnerstag, 21. Januar, 10:00 bis 11:30</span><span>1 Stunde 30 Minuten frei</span></span></p>
+</div>
+<h3>Muss ich den Screenreader umstellen?</h3>
+<p>Für Google Kalender schaltest du bei JAWS den virtuellen Cursor aus, und um einen Termin ganz zu lesen, wieder ein. So empfiehlt es Google.</p>
+<p>AgendaTakt liest du wie eine gewöhnliche Webseite: mit den Pfeiltasten Zeile für Zeile, mit der Taste für Überschriften von Tag zu Tag.</p>
+<h3>Was Outlook und Google besser können</h3>
+<ul class="points">
+<li>Sie laufen auch auf dem Handy und im Browser. AgendaTakt gibt es vorerst nur für Windows.</li>
+<li>Es gibt sie in vielen Sprachen, AgendaTakt nur auf Deutsch.</li>
+<li>Outlook ist auch dein Mailprogramm. AgendaTakt ist nur ein Kalender und ersetzt es nicht: Deine Termine bleiben in Outlook, bei Google und bei Apple.</li>
+</ul>
+<h3>Worauf sich der Vergleich stützt</h3>
+<p>Auf diese Anleitungen, gelesen am 28. Dezember 2026. Ein Test aller Programme mit jedem Screenreader ist es nicht. Stimmt etwas nicht mehr, schreib bitte, die Adresse steht unten.</p>
+<ul class="jumps">
+<li><a href="https://support.microsoft.com/de-de/accessibility/outlook/basic-tasks-using-a-screen-reader-with-the-calendar-in-outlook">Microsoft: den Kalender in Outlook mit einem Screenreader bedienen</a></li>
+<li><a href="https://support.microsoft.com/de-de/office/use-a-screen-reader-to-schedule-appointments-or-meetings-in-outlook-4003c262-540b-4461-96df-55939c270ba0">Microsoft: Termine und Besprechungen mit einem Screenreader planen</a></li>
+<li><a href="https://support.google.com/calendar/answer/6101541?hl=de&amp;co=GENIE.Platform%3DDesktop">Google: Google Kalender mit einem Screenreader verwenden</a></li>
+<li><a href="https://hadleyhelps.org/workshops/outlook-screen-reader-series/outlook-screen-reader-calendar-basics">Hadley: der Kalender in Outlook mit NVDA, eine Schulung auf Englisch</a></li>
+</ul>
+
+<h2 id="lesen" tabindex="-1">Den Tag lesen</h2>
+<ul class="points">
+<li>Termine aus Outlook, Google und Apple stehen in einer einzigen Liste, nach der Uhrzeit geordnet.</li>
+<li>Jede Zeile ist ein ganzer Satz: Zeit, Titel, Kalender, Status, wer eingeladen hat, und der Ort.</li>
+<li>Freie Zeit hat eine eigene Zeile, mit ihrer Dauer.</li>
+<li>Die Überschrift des Tages sagt, wie viele Termine und Überschneidungen er hat.</li>
+<li>Du siehst einen Tag, eine Kalenderwoche oder einen Monat. Jeder Tag hat eine eigene Überschrift.</li>
+<li>Ändert jemand anderes etwas, sagt AgendaTakt es an, und du bleibst, wo du bist. Arbeitest du in einem anderen Fenster, bleibt es still, bis du zurückkommst.</li>
+<li>In der ruhigen Ansicht bleiben nur die Termine stehen, zum Beispiel wenn du deinen Bildschirm teilst.</li>
+</ul>
+
+<h2 id="eintragen" tabindex="-1">Termine eintragen und ändern</h2>
+<ul class="points">
+<li>Datum und Zeit schreibst du, wie du sie sagst: "übermorgen", "nächsten Dienstag", "14.1." oder "halb 10".</li>
+<li>Bevor etwas gespeichert ist, erfährst du, ob sich der Termin mit einem anderen überschneidet. Bei einer neuen Serie gilt das für die nächsten 3 Monate.</li>
+<li>Nach dem Speichern sagt AgendaTakt, was jetzt im Kalender steht: Titel, Tag, Zeit und Kalender.</li>
+<li>Serien gibt es täglich, an Werktagen, wöchentlich, monatlich und jährlich. Du änderst einen Termin daraus oder die ganze Serie.</li>
+<li>Einen Termin kannst du kopieren oder an mehreren Tagen auf einmal eintragen.</li>
+<li>Erinnerung, Status, Ort und Notizen gehören dazu, in Outlook auch Kategorien, zum Beispiel für deine Kunden.</li>
+</ul>
+
+<h2 id="besprechungen" tabindex="-1">Einladungen und Besprechungen</h2>
+<ul class="points">
+<li>Neue Einladungen stehen über der Liste. Du sagst zu, mit Vorbehalt zu oder ab, auf Wunsch mit einer Nachricht.</li>
+<li>Verschiebt jemand eine Besprechung in Outlook, stehen die neue und die bisherige Zeit in derselben Zeile.</li>
+<li>Sagt jemand eine Besprechung in Outlook ab, nimmst du sie mit einer Schaltfläche aus deinem Kalender.</li>
+<li>Du lädst andere ein. Mit Outlook schlägt AgendaTakt beim Tippen Namen aus dem Adressbuch vor.</li>
+<li>Auf Wunsch kommt ein Link zu Teams oder Google Meet in die Einladung.</li>
+<li>Bevor eine Nachricht rausgeht, nennt AgendaTakt alle Empfänger und fragt nach.</li>
+<li>Deine eigenen Besprechungen änderst du oder sagst sie ab. Du kannst Leute dazu einladen und wieder ausladen.</li>
+<li>An einer Besprechung in Teams, Zoom, Webex oder Google Meet nimmst du direkt aus dem geöffneten Termin teil.</li>
+<li>Eine Besprechung kopierst du auf Wunsch samt allen Teilnehmern.</li>
+</ul>
+
+<h2 id="freie-zeit" tabindex="-1">Freie Zeit und Räume finden</h2>
+<ul class="points">
+<li>Du wählst die Dauer, die Tageszeit und den Zeitraum: vier Wochen am Stück, nur bestimmte Wochentage oder einzelne Tage.</li>
+<li>Mit dem klassischen Outlook nennst du auch andere Personen, und AgendaTakt sucht, wann alle können.</li>
+<li>Für ein wöchentliches Treffen sucht es eine Zeit, die in den nächsten 8 Wochen jede Woche frei ist.</li>
+<li>Kennt Outlook die Räume deiner Firma, steht bei jeder Zeit, welche davon frei sind. Auch für einen einzelnen Termin findest du so einen Raum.</li>
+<li>Hat jemand Ferien auf "Frei" eingetragen, warnt dich AgendaTakt, wenn du den Kalender dieser Person lesen darfst.</li>
+<li>Die Eingabetaste auf einer gefundenen Zeit öffnet einen neuen Termin. Zeit und Teilnehmer stehen schon darin.</li>
+</ul>
+
+<h2 id="suchen" tabindex="-1">Suchen und blättern</h2>
+<ul class="points">
+<li>AgendaTakt sucht in allen Kalendern deiner Liste zugleich, ein Jahr zurück und ein Jahr voraus: in Titel, Ort und Kategorie.</li>
+<li>Zuerst steht, was noch kommt, danach das Vergangene. Eine Serie steht dort nur mit ihrem nächsten und ihrem letzten Termin.</li>
+<li>Du gehst direkt zu einem Datum oder blätterst um einen Tag, eine Woche oder einen Monat.</li>
+</ul>
+
+<h2 id="kalender" tabindex="-1">Kalender und Konten</h2>
+<ul class="points">
+<li>Outlook: die Kalender aus dem klassischen Outlook auf deinem PC, auch solche, die andere für dich freigegeben haben.</li>
+<li>Google: deine Kalender lesen und bearbeiten, auch geteilte, wenn du dort Änderungen vornehmen darfst.</li>
+<li>Apple: die Kalender, die auf iPhone, iPad oder Mac unter iCloud stehen, lesen und bearbeiten.</li>
+<li>Du bestimmst, welche Kalender in der Liste stehen, wie AgendaTakt sie nennt und ob sie deine Zeit belegen.</li>
+<li>Private Termine aus Google trägt AgendaTakt auf Wunsch in Outlook ein, dort nur als "Nicht verfügbar". Verschiebst du den Termin, zieht der Eintrag nach.</li>
+<li>Einen eigenen Server hat AgendaTakt nicht. Deine Termine gehen nur zwischen deinem Computer und deinen Kalenderdiensten hin und her.</li>
+</ul>
+
+<h2 id="sehen" tabindex="-1">Grösse, Farben und Zeitstrahl</h2>
+<ul class="points">
+<li>Die Schrift wächst in acht Stufen bis 400 Prozent, und nichts ragt seitlich aus dem Fenster.</li>
+<li>Du wählst Hell, Dunkel oder Gelb auf Schwarz. Ein Kontrastdesign von Windows übernimmt AgendaTakt von selbst.</li>
+<li>Über dem Tag liegt ein Zeitstrahl. Jeder Termin ist ein Block in der Farbe seines Kalenders, dazwischen ist freie Zeit. Die Woche hat einen Streifen für jeden Tag, der Monat ein Kalenderblatt.</li>
+<li>Beim laufenden Termin steht, wie lange er noch dauert, beim nächsten, wann er beginnt.</li>
+<li>Einen eigenen Termin kannst du mit der Maus auf eine andere Zeit ziehen. Sie gilt erst, wenn du speicherst.</li>
+<li>Was AgendaTakt dem Screenreader ansagt, steht auch sichtbar am unteren Rand.</li>
+<li>Stört dich Bewegung, wählst du die Darstellung "Schlicht".</li>
+</ul>
+
+<h2 id="tastatur" tabindex="-1">Screenreader und Tastatur</h2>
+<ul class="points">
+<li>Geprüft wird AgendaTakt laufend mit JAWS, einzelne Teile auch mit NVDA.</li>
+<li>Alles geht mit der Tastatur. F1 öffnet die Hilfe mit allen Tasten.</li>
+<li>JAWS braucht einmal eine Einstellung. AgendaTakt trägt sie auf Wunsch selbst ein.</li>
+<li>Dauert etwas länger, sagt AgendaTakt, was es gerade tut.</li>
+<li>Fehlt in einem Formular etwas, nennt es das Feld und bringt dich dorthin.</li>
+<li>Nach dem Speichern stehst du in der Liste auf dem Termin, um den es ging.</li>
+</ul>
+
+<h2>Selbst ausprobieren</h2>
+<p>Im Browser öffnest du den ganzen Kalender mit erfundenen Terminen, ohne Download und ohne Konto. Was noch nicht geht, steht auf der <a href="index.html#noch-nicht">Startseite unter "Was noch nicht geht"</a>.</p>
+<p class="buttons"><a class="button" href="test.html">Zum Download</a></p>
+</main>
+<footer class="band foot">
+<h2>Kontakt</h2>
+<p>Herausgeber: Mo Sherif, 8600 Dübendorf</p>
+<p>Mail: <a href="mailto:agendatakt@gmail.com">agendatakt@gmail.com</a></p>
+</footer>
+</body>
+</html>
