@@ -37,7 +37,7 @@
 <div class="band head">
 <h1 id="inhalt" tabindex="-1">Datenschutzerklärung</h1>
 <p class="lead">Diese Erklärung gilt für die App AgendaTakt und für die Website agendatakt.ch.</p>
-<p>Stand: 28. Dezember 2026</p>
+<p>Stand: 29. Dezember 2026</p>
 </div>
 
 <h2>Verantwortlich</h2>
@@ -87,11 +87,44 @@
 <li>die Liste deiner Kalender lesen, damit du auswählen kannst, welche Kalender in die Liste kommen,</li>
 <li>Termine in deinen Kalendern lesen und bearbeiten, damit AgendaTakt sie zeigen und deine Änderungen speichern kann.</li>
 </ul>
-<p>Den dauerhaften Zugang, den Google nach der Anmeldung ausstellt, speichert AgendaTakt verschlüsselt auf deinem Computer, geschützt durch dein Benutzerkonto bei Windows. Die Daten gehen direkt und verschlüsselt zwischen deinem Computer und Google hin und her.</p>
-<p>Daten von Google gibt AgendaTakt nicht weiter: nicht an den Herausgeber, nicht an andere Personen und nicht an andere Apps. Sie werden nicht verkauft, nicht für Werbung verwendet und nicht, um Modelle der künstlichen Intelligenz zu trainieren. Menschen lesen sie nicht mit.</p>
+
+<h3>Wer Daten von Google bekommt</h3>
+<p>AgendaTakt gibt deine Daten von Google nur weiter, wenn du es in der App selbst auslöst oder dort eingeschaltet hast, und nur an diese Empfänger:</p>
+<ul class="points">
+<li>Google: Termine, die du in AgendaTakt anlegst, änderst oder löschst, speichert die App in deinem Kalender bei Google. Teilst du diesen Kalender mit anderen, sehen sie die Termine dort auch.</li>
+<li>Personen, die du einlädst: Google schickt ihnen die Einladung mit Titel, Zeit, Ort, Notizen und den anderen Eingeladenen, später auch Änderungen und Absagen. Beantwortest du eine Einladung, geht deine Antwort an die Person, die dich eingeladen hat. AgendaTakt fragt vorher nach und nennt die Empfänger.</li>
+<li>Der Dienst eines anderen Kalenders, den du in AgendaTakt verwendest: Kopierst du einen Termin aus Google dorthin, bekommt dieser Dienst den Termin. Bei Outlook ist das Microsoft oder dein Arbeitgeber, je nachdem, wo dein Kalender liegt, bei den Kalendern von iPhone, iPad und Mac ist es Apple. Lässt du deine Termine aus Google zusätzlich in Outlook eintragen, stehen dort nur "Nicht verfügbar", die Zeit und ein unsichtbarer Vermerk, weder Titel noch Ort noch Notizen.</li>
+<li>Der Dienst einer Onlinebesprechung: Nimmst du aus AgendaTakt daran teil, öffnet die App nur den Link aus dem Termin.</li>
+</ul>
+<p>Sonst bekommt niemand deine Daten von Google. Der Herausgeber bekommt sie nicht, und er setzt keine Firmen ein, die sie für ihn bearbeiten. Sie werden nicht verkauft, nicht für Werbung verwendet und nicht, um Modelle der künstlichen Intelligenz zu trainieren. Beim Herausgeber liest sie niemand mit.</p>
+
+<h3>Wie deine Daten von Google geschützt sind</h3>
+<ul class="points">
+<li>Unterwegs: Die Daten gehen direkt zwischen deinem Computer und Google hin und her, immer verschlüsselt über HTTPS. Ein Server des Herausgebers liegt nie dazwischen.</li>
+<li>Bei der Anmeldung: Du meldest dich im Browser bei Google an, nach dem Verfahren OAuth 2.0 mit PKCE. AgendaTakt bekommt nur die zwei Berechtigungen, die oben stehen, und nie dein Passwort.</li>
+<li>Der Zugang: Den dauerhaften Zugang, den Google nach der Anmeldung ausstellt, speichert AgendaTakt nur verschlüsselt. Es verwendet dafür die Funktion von Windows zum Schutz von Daten, DPAPI. Der Schlüssel ist an dein Benutzerkonto bei Windows gebunden. Der kurzlebige Zugang für einzelne Abfragen steht nur im Arbeitsspeicher.</li>
+<li>Deine Termine: Titel, Zeiten, Orte, Notizen und Teilnehmer schreibt AgendaTakt nicht auf die Festplatte. Sie stehen nur im Arbeitsspeicher, solange die App läuft.</li>
+</ul>
+
+<h3>Wie lange Daten von Google bleiben und wie du sie löschst</h3>
+<p>Auf deinem Computer bleiben der verschlüsselte Zugang, die Adresse deines Kontos und die Namen und Kennungen deiner Kalender, bis du die Verbindung trennst, dazu die Kennungen, die unter "Was auf deinem Computer gespeichert wird" stehen.</p>
+<p>Du kannst die Verbindung jederzeit trennen, in AgendaTakt unter "Google oder Apple verbinden". Dann zieht AgendaTakt den Zugang bei Google zurück und löscht ihn auf deinem Computer. Den Zugang kannst du auch in den Einstellungen deines Kontos bei Google entziehen. Wie du auch alles Übrige von deinem Computer entfernst, steht unter <a href="fragen.html#start">Download und Start</a>.</p>
+
+<h3>Die Regeln von Google</h3>
 <p>AgendaTakt hält sich bei der Verwendung von Informationen, die die App über die Schnittstellen von Google erhält, und bei ihrer Weitergabe an andere Apps an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschliesslich der Anforderungen zur eingeschränkten Nutzung.</p>
 <p lang="en">The use and transfer of information received from Google APIs by AgendaTakt to any other app will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
-<p>Du kannst die Verbindung jederzeit trennen, in AgendaTakt unter "Google oder Apple verbinden". Dann zieht AgendaTakt den Zugang bei Google zurück und löscht ihn auf deinem Computer. Den Zugang kannst du auch in den Einstellungen deines Kontos bei Google entziehen.</p>
+
+<h3 lang="en">Google user data in English</h3>
+<p lang="en">Sharing, transfer and disclosure: The publisher of AgendaTakt never receives Google user data. AgendaTakt shares, transfers or discloses it only if the user asks for it or has switched it on in the app, and only to these recipients:</p>
+<ul class="points" lang="en">
+<li>Google, to save the events the user creates, changes or deletes. People with whom the user shares that calendar at Google can see them there.</li>
+<li>People the user invites or answers. Google sends them the invitation, update, cancellation or answer after the user has confirmed it in the app.</li>
+<li>The provider of another calendar the user works with in AgendaTakt, if the user copies an event there. For Outlook this is Microsoft or the employer of the user, for iCloud it is Apple. If the user lets AgendaTakt block the time of Google events in Outlook, only the time, the words "Nicht verfügbar", meaning not available, and an invisible reference are written there.</li>
+<li>The provider of an online meeting, if the user joins it from the app. Only the link in the event is opened.</li>
+</ul>
+<p lang="en">Google user data is never sold, never used for advertising and never used to train AI models. No one else receives it. The publisher has no server and uses no service providers to process it.</p>
+<p lang="en">Data protection: All data is encrypted in transit with HTTPS and goes directly between the computer of the user and Google. Sign in uses OAuth 2.0 with PKCE in the browser of the user. The refresh token is stored only on the computer of the user, encrypted with the Windows Data Protection API and bound to the Windows account of the user. Access tokens are kept in memory only. Titles, times, places, notes and attendees of events are kept in memory while the app is running and are not written to disk.</p>
+<p lang="en">Retention and deletion: The encrypted token, the address of the account and the names and identifiers of the calendars stay on the computer until the user disconnects the account in AgendaTakt. The app then revokes the token at Google and deletes it. Identifiers of events that AgendaTakt entered in another calendar can stay on the computer until the user removes the settings of the app.</p>
 
 <h2 id="apple" tabindex="-1">Kalender von Apple</h2>
 <p>Wenn du die Kalender von deinem iPhone, iPad oder Mac verbindest, die bei Apple in iCloud liegen, erstellst du dir bei Apple ein eigenes Passwort, das nur für AgendaTakt gilt. AgendaTakt speichert es zusammen mit deiner Mailadresse bei Apple verschlüsselt auf deinem Computer, geschützt durch dein Benutzerkonto bei Windows, und schickt beides nur an die Server von Apple. Dein gewöhnliches Passwort bei Apple braucht es dafür nicht, gib es in AgendaTakt nie ein.</p>
