@@ -45,6 +45,7 @@
 <li><a href="#ausprobieren">Das Wichtigste zuerst</a></li>
 <li><a href="#screenreader">Screenreader und Schriftgrösse</a></li>
 <li><a href="#verbinden">Kalender verbinden</a></li>
+<li><a href="#apple">Kalender von Apple verbinden</a></li>
 <li><a href="#termine">Termine und Einladungen</a></li>
 <li><a href="#start">Download und Start</a></li>
 <li><a href="#daten">Deine Daten</a></li>
@@ -101,7 +102,7 @@
 <h2 id="verbinden" tabindex="-1">Kalender verbinden</h2>
 <h3>Wie kommen meine Kalender in die Liste?</h3>
 <div class="answer">
-<p>Die aus Outlook liest AgendaTakt beim ersten Start von selbst ein. Google und Apple verbindest du mit Strg, Umschalt und K, die App sagt dir dabei jeden Schritt. Welche Kalender in der Liste stehen, bestimmst du mit Strg und K.</p>
+<p>Die aus Outlook liest AgendaTakt beim ersten Start von selbst ein. Google und Apple verbindest du mit Strg, Umschalt und K, die App sagt dir dabei jeden Schritt. Die Anleitung für Apple steht auch hier: <a href="#apple">Kalender von Apple verbinden</a>. Welche Kalender in der Liste stehen, bestimmst du mit Strg und K.</p>
 </div>
 <h3>Muss Outlook offen sein?</h3>
 <div class="answer">
@@ -111,13 +112,59 @@
 <div class="answer">
 <p>Google hat AgendaTakt noch nicht geprüft. Auf der Seite mit der Warnung kommst du über "Weiter" oder über "Erweitert" zur Anmeldung. Bis zur Prüfung lässt Google insgesamt nur 100 Personen zu. Klappt das Verbinden bei dir nicht, kann es daran liegen: Schreib dann bitte.</p>
 </div>
-<h3>Warum verlangt Apple ein eigenes Passwort?</h3>
+
+<h2 id="apple" tabindex="-1">Kalender von Apple verbinden</h2>
+<h3>Was brauche ich, um Apple zu verbinden?</h3>
 <div class="answer">
-<p>An die Kalender von Apple kommt ein anderes Programm nur mit einem Passwort, das du bei Apple eigens dafür erstellst. Dein Konto bei Apple muss dafür mit zwei Faktoren geschützt sein. AgendaTakt öffnet die Seite von Apple und sagt dir, was dort zu tun ist. Dein gewöhnliches Passwort gibst du in AgendaTakt nie ein.</p>
+<p>Bereite diese vier Dinge vor, dann geht der Rest in einem Zug:</p>
+<ul class="points">
+<li>Die Mailadresse und das Passwort deines Kontos bei Apple. Apple nennt es "Apple Account", früher hiess es "Apple ID".</li>
+<li>Dein iPhone, iPad oder deinen Mac in der Nähe. Apple schickt dorthin meist einen Code, wenn du dich im Browser anmeldest.</li>
+<li>Den Schutz mit zwei Faktoren. Bei den meisten Konten ist er schon eingeschaltet. Auf dem iPhone siehst du es so: Einstellungen, dein Name, "Anmeldung und Sicherheit", "Zwei Faktor Authentifizierung".</li>
+<li>Kalender, die in iCloud liegen. Auf dem iPhone siehst du es so: Einstellungen, dein Name, iCloud, "Alle anzeigen", Kalender. Ist iCloud dort ausgeschaltet, fehlen deine Termine in AgendaTakt.</li>
+</ul>
+</div>
+<h3>Wie verbinde ich die Kalender von Apple?</h3>
+<div class="answer">
+<p>Du erstellst bei Apple ein eigenes Passwort und fügst es in AgendaTakt ein. Das machst du nur einmal. Einige Namen haben bei Apple und in AgendaTakt einen Bindestrich, hier stehen sie ohne.</p>
+<ol class="points">
+<li>Drücke in AgendaTakt Strg, Umschalt und K. Wähle "Apple Kalender verbinden" und dann "Seite von Apple im Browser öffnen".</li>
+<li>Melde dich im Browser mit deinem Konto bei Apple an, mit deinem gewöhnlichen Passwort. Die Adresse der Seite ist account.apple.com.</li>
+<li>Fragt Apple nach einem Code, nimm dein iPhone. Tippe dort auf "Erlauben" und schreib die sechs Ziffern in den Browser.</li>
+<li>Öffne "Anmeldung und Sicherheit" und dort "App spezifische Passwörter".</li>
+<li>Wähle "App spezifisches Passwort erstellen" und gib als Namen AgendaTakt ein. Es kann sein, dass Apple dich noch einmal nach deinem gewöhnlichen Passwort fragt.</li>
+<li>Apple zeigt dir das neue Passwort: 16 Buchstaben in vier Gruppen. Markiere es und kopiere es mit Strg und C. Mach es gleich, denn vielleicht zeigt Apple es nur dieses eine Mal.</li>
+<li>Wechsle mit Alt und Tab zurück zu AgendaTakt. Gib die Mailadresse deines Kontos bei Apple ein. Füge im Feld darunter das neue Passwort mit Strg und V ein und drücke die Eingabetaste.</li>
+<li>AgendaTakt nennt dir deine Kalender und sagt, welche leer sind. Wähle "Speichern", und deine Termine stehen in der Liste.</li>
+</ol>
+<p>Tippst du das Passwort lieber ab, geht das auch. Bindestriche und grosse Buchstaben spielen keine Rolle, und AgendaTakt sagt dir, wenn ein Buchstabe fehlt.</p>
+</div>
+<h3>Was mache ich, wenn Apple keinen Code schickt?</h3>
+<div class="answer">
+<p>Entsperre dein iPhone und sieh nach, ob dort eine Meldung von Apple wartet. Kommt keine, wähle im Browser "Keinen Code erhalten?". Dann schickt dir Apple den Code als SMS oder ruft dich an.</p>
+</div>
+<h3>Warum finde ich bei Apple die Passwörter für Apps nicht?</h3>
+<div class="answer">
+<p>Dann fehlt deinem Konto vermutlich der Schutz mit zwei Faktoren. Schalte ihn auf dem iPhone ein: Einstellungen, dein Name, "Anmeldung und Sicherheit", "Zwei Faktor Authentifizierung". Lade danach die Seite von Apple neu.</p>
+</div>
+<h3>Warum nimmt Apple mein Passwort nicht an?</h3>
+<div class="answer">
+<p>Meist liegt es an einem dieser Punkte:</p>
+<ul class="points">
+<li>In AgendaTakt gehört das neue Passwort mit 16 Buchstaben, nicht dein gewöhnliches.</li>
+<li>Die Mailadresse muss die sein, mit der du dich bei Apple anmeldest. Du kannst bei Apple auch andere haben.</li>
+<li>Hast du dein gewöhnliches Passwort bei Apple geändert, gilt das für AgendaTakt nicht mehr. Erstell dann ein neues.</li>
+</ul>
+<p>Hilft das nicht, erstell bei Apple noch ein neues Passwort und füge es ein. Kommst du trotzdem nicht weiter, schreib an <a href="mailto:agendatakt@gmail.com">agendatakt@gmail.com</a>, am besten mit der Meldung von AgendaTakt. Dein Passwort schick bitte nie mit.</p>
 </div>
 <h3>Warum sind die Kalender vom iPhone leer?</h3>
 <div class="answer">
 <p>Dann liegen die Termine vermutlich nur auf dem iPhone. Sieh dort nach, ob iCloud für Kalender eingeschaltet ist: Einstellungen, dein Name, iCloud, "Alle anzeigen", Kalender. Neu verbinden musst du danach nicht.</p>
+</div>
+<h3>Warum verlangt Apple ein eigenes Passwort?</h3>
+<div class="answer">
+<p>An die Kalender von Apple kommt ein anderes Programm in der Regel nur mit einem Passwort, das du bei Apple eigens dafür erstellst. Das schreibt Apple vor. Dein gewöhnliches Passwort gibst du deshalb nur auf der Seite von Apple ein, nie in AgendaTakt.</p>
+<p>Einfacher wäre eine Anmeldung wie bei Google. Apple lässt sie bisher nur für ausgewählte Apps zu. Wir haben sie angefragt, eine Antwort steht noch aus.</p>
 </div>
 
 <h2 id="termine" tabindex="-1">Termine und Einladungen</h2>
