@@ -104,13 +104,30 @@
 <div class="answer">
 <p>Die aus Outlook liest AgendaTakt beim ersten Start von selbst ein. Google und Apple verbindest du mit Strg, Umschalt und K, die App sagt dir dabei jeden Schritt. Die Anleitung für Apple steht auch hier: <a href="#apple">Kalender von Apple verbinden</a>. Welche Kalender in der Liste stehen, bestimmst du mit Strg und K.</p>
 </div>
+<h3 id="abos" tabindex="-1">Kann ich Kalender abonnieren?</h3>
+<div class="answer">
+<p>Ja, wenn der Anbieter einen Link dafür herausgibt. Das machen zum Beispiel Schulen, Vereine und Gemeinden. Der Link beginnt mit webcal oder https und endet oft auf .ics.</p>
+<ol class="points">
+<li>Kopiere den Link beim Anbieter. Er steht dort meist bei "Kalender abonnieren" oder "Kalender exportieren".</li>
+<li>Drücke in AgendaTakt Strg, Umschalt und K und wähle "Kalender abonnieren".</li>
+<li>Füge den Link mit Strg und V ein. Gib dem Kalender einen Namen, wenn du willst.</li>
+<li>Hast du Apple verbunden, wählst du, ob der Kalender nur in AgendaTakt stehen soll oder auch bei Apple. Bei Apple erscheint er auch auf dem iPhone.</li>
+<li>Drücke die Eingabetaste. AgendaTakt sagt dir, wie viele Termine kommen.</li>
+</ol>
+<p>Ändern kannst du diese Termine nicht, das kann nur der Anbieter. Deine Zeit belegen sie nur, wenn du es mit Strg und K einschaltest. Nicht jeder Anbieter gibt einen Link heraus: Zeigt er seinen Kalender nur in seiner App oder auf seiner Webseite, geht es nicht.</p>
+</div>
+<h3>Kommen meine Abos vom iPhone mit?</h3>
+<div class="answer">
+<p>Ja, sobald du Apple verbindest. AgendaTakt holt die Termine dann direkt beim Anbieter. Abos, die nur auf dem iPhone und nicht in iCloud liegen, kennt Apple nicht, und AgendaTakt auch nicht. Abonnierst du später auf dem iPhone etwas Neues, drücke in AgendaTakt Strg und K und wähle "Kalender neu einlesen".</p>
+</div>
 <h3>Muss Outlook offen sein?</h3>
 <div class="answer">
 <p>Nein. Am einfachsten lässt du es offen. Ist es zu, startet AgendaTakt es selbst im Hintergrund.</p>
 </div>
-<h3 id="google" tabindex="-1">Warum warnt Google beim Verbinden?</h3>
+<h3 id="google" tabindex="-1">Hat Google AgendaTakt geprüft?</h3>
 <div class="answer">
-<p>Google hat AgendaTakt noch nicht geprüft. Auf der Seite mit der Warnung kommst du über "Weiter" oder über "Erweitert" zur Anmeldung. Bis zur Prüfung lässt Google insgesamt nur 100 Personen zu. Klappt das Verbinden bei dir nicht, kann es daran liegen: Schreib dann bitte.</p>
+<p>Ja, seit Januar 2027. Google hat sich den Namen, diese Website, die Datenschutzerklärung und den Zugriff auf deine Termine angesehen und freigegeben. Eine Empfehlung von Google ist das nicht.</p>
+<p>Vor der Prüfung hat Google beim Verbinden gewarnt. Siehst du trotzdem noch eine Warnung, schreib bitte.</p>
 </div>
 
 <h2 id="apple" tabindex="-1">Kalender von Apple verbinden</h2>
@@ -178,7 +195,11 @@
 </div>
 <h3>Wo beantworte ich Einladungen?</h3>
 <div class="answer">
-<p>Die aus Outlook und Google gleich in AgendaTakt. Besprechungen in den Kalendern von Apple zeigt es nur, beantworten und ändern kannst du sie vorerst auf dem iPhone, iPad oder Mac.</p>
+<p>Gleich in AgendaTakt, für Outlook, Google und Apple. Offene Einladungen stehen über der Liste. Bei Outlook und Google kannst du eine Nachricht dazuschreiben. Apple verschickt nur deine Antwort. Kam die Einladung nicht von einem Konto bei Apple, kommt deine Antwort vielleicht nicht an. AgendaTakt sagt es dir vorher.</p>
+</div>
+<h3>Wer hat auf meine Einladung noch nicht geantwortet?</h3>
+<div class="answer">
+<p>Das steht über der Liste, bei den offenen Einladungen. Jede Einladung, die du verschickt hast, nennt dort, auf wen sie noch wartet. Haben alle zugesagt, auch mit Vorbehalt, verschwindet sie. Lehnt jemand ab, sagt AgendaTakt es an, und es bleibt stehen, bis du es wegnimmst.</p>
 </div>
 
 <h2 id="start" tabindex="-1">Download und Start</h2>
@@ -192,7 +213,8 @@
 </div>
 <h3>Wie bekomme ich eine neue Version?</h3>
 <div class="answer">
-<p>AgendaTakt aktualisiert sich nicht von selbst. Deine Version steht im Menü "Hilfe" unter "Über AgendaTakt", die neuste unter <a href="test.html">Download</a>. Dort steht auch, wie du die alte ersetzt.</p>
+<p>AgendaTakt sieht höchstens einmal am Tag nach, ob es eine neue Version gibt, und meldet sie dir. Oben in der App steht dann eine Schaltfläche, die die Seite zum Herunterladen öffnet. Dort steht auch, wie du die alte Version ersetzt, denn das macht AgendaTakt nicht von selbst.</p>
+<p>Im Menü "Hilfe" unter "Über AgendaTakt" steht deine Version, und dort kannst du auch selbst nachsehen. Abschalten kannst du die Meldung in den Einstellungen unter "Neue Versionen".</p>
 </div>
 <h3>Wie entferne ich AgendaTakt wieder?</h3>
 <div class="answer">
@@ -226,17 +248,19 @@
 </div>
 <h3>Welche Verbindungen ins Internet braucht AgendaTakt?</h3>
 <div class="answer">
-<p>Die zu den Diensten, die jemand verbindet:</p>
+<p>Die zu den Diensten, die jemand verbindet, und eine zu dieser Website:</p>
 <ul class="points">
 <li>Google: accounts.google.com im Browser, danach oauth2.googleapis.com und www.googleapis.com.</li>
 <li>Apple: account.apple.com im Browser, danach caldav.icloud.com und weitere Rechner unter icloud.com.</li>
+<li>Abonnierte Kalender: die Adresse, die im Link des Kalenders steht, immer über HTTPS.</li>
 <li>Outlook: keine eigene. Outlook gleicht seine Kalender selbst ab.</li>
+<li>Diese Website: agendatakt.ch, höchstens einmal am Tag, für eine kleine Datei mit der Nummer der neusten Version. Das lässt sich in den Einstellungen abschalten.</li>
 </ul>
 <p>Einen eigenen Server hat AgendaTakt nicht. Es schickt dem Herausgeber keine Statistik und keine Berichte über Abstürze.</p>
 </div>
 <h3>Was speichert AgendaTakt auf dem PC?</h3>
 <div class="answer">
-<p>Seine Einstellungen und die Zugänge zu Google und Apple, wenn jemand sie verbunden hat. Beides liegt im Profil der angemeldeten Person im Ordner "AgendaTakt" unter "AppData", "Roaming". Die Zugänge sind verschlüsselt, geschützt durch das Benutzerkonto bei Windows. Titel, Orte und Notizen von Terminen speichert es nicht.</p>
+<p>Seine Einstellungen, die Zugänge zu Google und Apple, wenn jemand sie verbunden hat, und die Links abonnierter Kalender. Das alles liegt im Profil der angemeldeten Person im Ordner "AgendaTakt" unter "AppData", "Roaming". Zugänge und Links sind verschlüsselt, geschützt durch das Benutzerkonto bei Windows. Titel, Orte und Notizen von Terminen speichert es nicht.</p>
 </div>
 <h3>Was, wenn die Firma unbekannte Programme sperrt?</h3>
 <div class="answer">
